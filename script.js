@@ -1,104 +1,91 @@
-// 1. PRELOADER PROGRESS
+// 1. PRELOADER
 window.addEventListener('DOMContentLoaded', () => {
     let progress = 0;
     const progressVal = document.getElementById('load-val');
     const progressBar = document.getElementById('load-progress');
     const preloader = document.getElementById('preloader');
 
-    const interval = setInterval(() => {
-        progress += Math.floor(Math.random() * 15) + 5;
+    const timer = setInterval(() => {
+        progress += Math.floor(Math.random() * 20) + 5;
         if (progress > 100) progress = 100;
-
         if (progressVal) progressVal.innerText = `${progress}%`;
         if (progressBar) progressBar.style.width = `${progress}%`;
 
         if (progress === 100) {
-            clearInterval(interval);
+            clearInterval(timer);
             setTimeout(() => {
                 preloader.style.opacity = '0';
-                preloader.style.visibility = 'hidden';
-            }, 300);
+                setTimeout(() => preloader.style.display = 'none', 500);
+            }, 200);
         }
-    }, 40);
+    }, 30);
 });
 
-// 2. CANVAS HERO PARTICLES
-const canvas = document.getElementById('hero-canvas');
-const ctx = canvas.getContext('2d');
+// 2. CUSTOM CURSOR
+const dot = document.getElementById('cursorDot');
+const circle = document.getElementById('cursorCircle');
 
-let particlesArray = [];
-
-function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-}
-resizeCanvas();
-window.addEventListener('resize', () => {
-    resizeCanvas();
-    initParticles();
+window.addEventListener('mousemove', (e) => {
+    dot.style.left = `${e.clientX}px`;
+    dot.style.top = `${e.clientY}px`;
+    
+    circle.animate({
+        left: `${e.clientX}px`,
+        top: `${e.clientY}px`
+    }, { duration: 400, fill: "forwards" });
 });
 
-class Particle {
-    constructor() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
-        this.size = Math.random() * 2 + 0.3;
-        this.speedX = (Math.random() * 0.5) - 0.25;
-        this.speedY = (Math.random() * 0.5) - 0.25;
-    }
+// 3. EFEK FISIKA ID CARD GANTUNG (BISA DITARIK DENGAN MOUSE)
+const card = document.getElementById('idCard');
+const wrapper = document.getElementById('idCardWrapper');
 
-    update() {
-        this.x += this.speedX;
-        this.y += this.speedY;
+let isDragging = false;
+let startX, startY;
+let currentX = 0, currentY = 0;
+let rotation = 0;
 
-        if (this.x > canvas.width) this.x = 0;
-        if (this.x < 0) this.x = canvas.width;
-        if (this.y > canvas.height) this.y = 0;
-        if (this.y < 0) this.y = canvas.height;
-    }
+card.addEventListener('mousedown', (e) => {
+    isDragging = true;
+    startX = e.clientX - currentX;
+    startY = e.clientY - currentY;
+    wrapper.style.transition = 'none';
+});
 
-    draw() {
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fill();
-    }
-}
+window.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    currentX = e.clientX - startX;
+    currentY = Math.max(0, e.clientY - startY); // Tali hanya bisa tertarik ke bawah
+    rotation = currentX * 0.08; // Efek miring saat ditarik
+    
+    wrapper.style.transform = `translate(${currentX}px, ${currentY}px) rotate(${rotation}deg)`;
+});
 
-function initParticles() {
-    particlesArray = [];
-    const count = Math.floor((canvas.width * canvas.height) / 10000);
-    for (let i = 0; i < count; i++) {
-        particlesArray.push(new Particle());
-    }
-}
+window.addEventListener('mouseup', () => {
+    if (!isDragging) return;
+    isDragging = false;
+    // Efek elastis berayun kembali ke titik awal
+    wrapper.style.transition = 'transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+    wrapper.style.transform = `translate(0px, 0px) rotate(0deg)`;
+    currentX = 0;
+    currentY = 0;
+});
 
-function animateParticles() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    for (let i = 0; i < particlesArray.length; i++) {
-        particlesArray[i].update();
-        particlesArray[i].draw();
-    }
-    requestAnimationFrame(animateParticles);
-}
+// 4. PORTFOLIO FILTER TABS
+const tabBtns = document.querySelectorAll('.tab-btn');
+const galleryCards = document.querySelectorAll('.gallery-card');
 
-initParticles();
-animateParticles();
+tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
 
-// 3. NAVBAR TOGGLE
-const menuToggle = document.getElementById('menuToggle');
-const navMenu = document.getElementById('navMenu');
-const navLinks = document.querySelectorAll('.nav-link');
-
-if (menuToggle) {
-    menuToggle.addEventListener('click', () => {
-        navMenu.classList.toggle('active');
-    });
-}
-
-navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-        navMenu.classList.remove('active');
+        const filter = btn.getAttribute('data-filter');
+        galleryCards.forEach(card => {
+            if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
     });
 });
-
