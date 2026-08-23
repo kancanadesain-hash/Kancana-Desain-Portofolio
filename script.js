@@ -1,5 +1,5 @@
 /* =====================================================================
-   KANCANA DESAIN - CORE INTERACTIVE ENGINE
+   KANCANA DESAIN - ENGINE V5.0
    ===================================================================== */
 
 // 1. PRELOADER
@@ -25,7 +25,7 @@ window.addEventListener('DOMContentLoaded', () => {
     }, 30);
 });
 
-// 10. NAVBAR POPUP MENU
+// NAVBAR MENU
 const menuToggle = document.getElementById('menuToggle');
 const navDropdown = document.getElementById('navDropdown');
 if (menuToggle && navDropdown) {
@@ -37,7 +37,7 @@ if (menuToggle && navDropdown) {
     });
 }
 
-// 1. LANYARD INTERAKTIF DENGAN AYUNAN OTOMATIS
+// 1 & 2. LANYARD INTERAKTIF DENGAN KONTRAST TINGGI & AYUNAN HALUS
 const canvas = document.getElementById('lanyardCanvas');
 const ctx = canvas.getContext('2d');
 
@@ -46,14 +46,13 @@ profileImg.crossOrigin = "anonymous";
 profileImg.src = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&auto=format&fit=crop&q=80";
 
 let width = 0, height = 0, dpr = 1;
-const GRAVITY = 0.6;
+const GRAVITY = 0.5;
 const DAMPING = 0.985;
 const CONSTRAINT_ITERATIONS = 10;
 const ROPE_SEGMENTS = 7;
 
 let CARD_W, CARD_H, SEG_LEN, ANCHOR_REST_Y;
-let points = [];
-let segLens = [];
+let points = [], segLens = [];
 let HOOK_INDEX, BOB_INDEX;
 let introStartTime = null;
 
@@ -70,7 +69,7 @@ function resize() {
     canvas.height = height * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    CARD_H = window.innerWidth <= 768 ? 260 : 340;
+    CARD_H = window.innerWidth <= 768 ? 250 : 330;
     CARD_W = CARD_H * 0.68;
     SEG_LEN = 20;
     ANCHOR_REST_Y = -30;
@@ -99,7 +98,7 @@ function buildChain() {
 }
 
 function integrate() {
-    const time = performance.now() * 0.002;
+    const time = performance.now() * 0.001; // Ayunan lambat
     for (let i = 0; i < points.length; i++) {
         const p = points[i];
         if (p.pinned || p === dragged) continue;
@@ -110,9 +109,9 @@ function integrate() {
         p.x += vx;
         p.y += vy + GRAVITY;
 
-        // Efek Melayang Halus saat tidak ditarik
+        // Ayunan mikro sangat halus
         if (!dragged) {
-            p.x += Math.sin(time + i * 0.5) * 0.35;
+            p.x += Math.sin(time + i * 0.3) * 0.15;
         }
     }
 }
@@ -132,7 +131,7 @@ function satisfyConstraints() {
     }
 }
 
-// Dragging
+// Drag Physics
 let dragged = null, pointer = { x: 0, y: 0 }, dragOffset = { x: 0, y: 0 };
 function getPointer(e) {
     const r = canvas.getBoundingClientRect();
@@ -170,23 +169,48 @@ window.addEventListener('touchmove', onMove, { passive: false });
 window.addEventListener('touchend', onUp);
 
 function drawLanyard() {
+    const LAN_W = 34;
     ctx.save();
+    
+    // Gradasi Tali Kontras
     ctx.beginPath();
-    ctx.lineWidth = 32;
+    ctx.lineWidth = LAN_W;
     ctx.lineCap = "round";
-    ctx.strokeStyle = "#161920";
+    ctx.strokeStyle = "#252932";
     ctx.moveTo(points[0].x, points[0].y);
     for (let i = 1; i <= HOOK_INDEX; i++) ctx.lineTo(points[i].x, points[i].y);
     ctx.stroke();
 
-    ctx.fillStyle = "#fff";
-    ctx.font = "800 10px sans-serif";
+    // Border Tali Perak
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = "#4b5563";
+    ctx.stroke();
+
+    // Logo & Teks Kancana di Sepanjang Tali
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "800 9px 'Plus Jakarta Sans', sans-serif";
     for (let i = 1; i < HOOK_INDEX; i += 2) {
         ctx.save();
         ctx.translate(points[i].x, points[i].y);
-        ctx.fillText("KANCANA", -22, 3);
+        
+        // Ikon Pensil Kancana (Canvas Draw)
+        ctx.beginPath();
+        ctx.arc(-14, 0, 3, 0, Math.PI * 2);
+        ctx.fill();
+        
+        ctx.fillText("KANCANA", -6, 3);
         ctx.restore();
     }
+    ctx.restore();
+
+    // Ring Besi Metalik
+    const hook = points[HOOK_INDEX];
+    ctx.save();
+    ctx.strokeStyle = "#d1d5db";
+    ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    ctx.arc(hook.x, hook.y + 3, 9, 0, Math.PI * 2);
+    ctx.stroke();
     ctx.restore();
 }
 
@@ -201,26 +225,32 @@ function drawCard() {
     ctx.shadowColor = 'rgba(0,0,0,0.7)';
     ctx.shadowBlur = 20;
 
-    // Background Putih
+    // Card Surface
     ctx.fillStyle = "#fff";
     ctx.beginPath();
     ctx.roundRect(-w/2, 0, w, h, 16);
+    ctx.fill();
+
+    // Lubang Clip
+    ctx.fillStyle = "#111";
+    ctx.beginPath();
+    ctx.roundRect(-18, 8, 36, 6, 3);
     ctx.fill();
 
     // Foto
     if (profileImg.complete) {
         ctx.save();
         ctx.beginPath();
-        ctx.roundRect(-w/2 + 12, 28, w - 24, h * 0.65, 8);
+        ctx.roundRect(-w/2 + 12, 26, w - 24, h * 0.65, 8);
         ctx.clip();
-        ctx.drawImage(profileImg, -w/2 + 12, 28, w - 24, h * 0.65);
+        ctx.drawImage(profileImg, -w/2 + 12, 26, w - 24, h * 0.65);
         ctx.restore();
     }
 
     ctx.fillStyle = "#000";
     ctx.font = "800 16px sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("Freelancer", 0, h - 25);
+    ctx.fillText("Freelancer", 0, h - 22);
     ctx.restore();
 }
 
@@ -236,13 +266,12 @@ function tick() {
 window.addEventListener('resize', resize);
 window.addEventListener('DOMContentLoaded', () => { resize(); buildChain(); tick(); });
 
-// 3. TYPEWRITER EFFECT (3 PARAGRAF BERGANTIAN)
+// 3. TYPEWRITER EFFECT
 const paragraphs = [
     "Kancana Desain adalah studio kreatif yang didirikan dengan visi untuk menyediakan layanan design grafis berkualitas tinggi yang terjangkau untuk semua kalangan. Kami percaya bahwa setiap bisnis dan individu berhak mendapatkan design yang profesional dan menarik.",
     "Dengan tim designer yang berpengalaman dan passionate, kami telah membantu ratusan klien dari berbagai industri untuk mewujudkan ide kreatif mereka menjadi karya design yang memukau.",
     "Kami tidak hanya fokus pada hasil akhir, tetapi juga pada proses kolaborasi dengan klien untuk memastikan setiap project mencerminkan visi dan nilai yang ingin disampaikan."
 ];
-
 let paraIdx = 0, charIdx = 0, isDeleting = false;
 const typeTarget = document.getElementById("typewriterText");
 
@@ -253,78 +282,89 @@ function typeLoop() {
     } else {
         typeTarget.innerText = currentText.substring(0, charIdx++);
     }
-
     let speed = isDeleting ? 15 : 30;
-
     if (!isDeleting && charIdx === currentText.length + 1) {
-        speed = 2500; // Jeda membaca
+        speed = 2500;
         isDeleting = true;
     } else if (isDeleting && charIdx === 0) {
         isDeleting = false;
         paraIdx = (paraIdx + 1) % paragraphs.length;
         speed = 500;
     }
-
     setTimeout(typeLoop, speed);
 }
 typeLoop();
 
-// 4. PORTFOLIO CAROUSEL & TABS SYNC
-const cards = document.querySelectorAll('.carousel-card');
+// 4 & 5. 3D CAROUSEL SLIDER ENGINE (PEEK & BLUR)
+const slideItems = document.querySelectorAll('.carousel-slide-item');
 const tabButtons = document.querySelectorAll('.tab-btn');
 let currentSlide = 0;
 
-function showSlide(idx) {
-    cards.forEach((c, i) => c.classList.toggle('active', i === idx));
-    tabButtons.forEach((b, i) => b.classList.toggle('active', i === idx));
-    currentSlide = idx;
+function update3DCarousel(idx) {
+    currentSlide = (idx + slideItems.length) % slideItems.length;
+    const prevIdx = (currentSlide - 1 + slideItems.length) % slideItems.length;
+    const nextIdx = (currentSlide + 1) % slideItems.length;
+
+    slideItems.forEach((item, i) => {
+        item.className = 'carousel-slide-item';
+        if (i === currentSlide) {
+            item.classList.add('active');
+        } else if (i === prevIdx) {
+            item.classList.add('prev-peek');
+        } else if (i === nextIdx) {
+            item.classList.add('next-peek');
+        }
+    });
+
+    tabButtons.forEach((btn, i) => {
+        btn.classList.toggle('active', i === currentSlide);
+    });
 }
 
-document.getElementById('nextSlide').addEventListener('click', () => {
-    showSlide((currentSlide + 1) % cards.length);
-});
-document.getElementById('prevSlide').addEventListener('click', () => {
-    showSlide((currentSlide - 1 + cards.length) % cards.length);
-});
+document.getElementById('nextSlide').addEventListener('click', () => update3DCarousel(currentSlide + 1));
+document.getElementById('prevSlide').addEventListener('click', () => update3DCarousel(currentSlide - 1));
 
 tabButtons.forEach(btn => {
     btn.addEventListener('click', () => {
-        showSlide(parseInt(btn.getAttribute('data-index')));
+        update3DCarousel(parseInt(btn.getAttribute('data-index')));
     });
 });
 
-// Auto-Scroll Galeri
 setInterval(() => {
-    showSlide((currentSlide + 1) % cards.length);
+    update3DCarousel(currentSlide + 1);
 }, 4500);
 
-// 6. ORDER? FONT SHUFFLE EFFECT
+update3DCarousel(0);
+
+// 6. ORDER? FONT SHUFFLE
 const fonts = ["'Plus Jakarta Sans', sans-serif", "'Playfair Display', serif", "'Space Mono', monospace", "'Caveat', cursive"];
 const glitchText = document.getElementById('orderGlitch');
 let fontIdx = 0;
-
 setInterval(() => {
     fontIdx = (fontIdx + 1) % fonts.length;
     glitchText.style.fontFamily = fonts[fontIdx];
 }, 1000);
 
-// 7. VERTICAL AUTO-SCROLL TESTIMONIALS (STOP ON HOVER)
+// 7. VERTICAL TESTIMONIALS AUTO-SCROLL SEAMLESS
 const testiBox = document.getElementById('testiBox');
 const testiTrack = document.getElementById('testiTrack');
-let testiScrollPos = 0;
-let isHoveredTesti = false;
+let scrollPos = 0;
+let isHovered = false;
 
-testiBox.addEventListener('mouseenter', () => isHoveredTesti = true);
-testiBox.addEventListener('mouseleave', () => isHoveredTesti = false);
+testiBox.addEventListener('mouseenter', () => isHovered = true);
+testiBox.addEventListener('mouseleave', () => isHovered = false);
+testiBox.addEventListener('touchstart', () => isHovered = true, {passive: true});
+testiBox.addEventListener('touchend', () => isHovered = false);
 
-function scrollTestimonials() {
-    if (!isHoveredTesti) {
-        testiScrollPos += 0.8;
-        if (testiScrollPos >= testiTrack.scrollHeight - testiBox.clientHeight) {
-            testiScrollPos = 0;
+function loopTestimonials() {
+    if (!isHovered) {
+        scrollPos += 0.8;
+        // Reset saat mencapai setengah list (karena duplikat di HTML)
+        if (scrollPos >= testiTrack.scrollHeight / 2) {
+            scrollPos = 0;
         }
-        testiBox.scrollTop = testiScrollPos;
+        testiBox.scrollTop = scrollPos;
     }
-    requestAnimationFrame(scrollTestimonials);
+    requestAnimationFrame(loopTestimonials);
 }
-scrollTestimonials();
+loopTestimonials();

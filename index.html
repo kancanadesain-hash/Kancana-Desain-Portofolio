@@ -2,12 +2,12 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Kancana Desain | Creative Design Studio</title>
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Playfair+Display:ital,wght@1,700&family=Space+Mono:wght@700&family=Caveat:wght@700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=4.0">
+    <link rel="stylesheet" href="style.css?v=5.0">
 </head>
 <body class="grid-bg">
 
@@ -21,32 +21,28 @@
         </div>
     </div>
 
-	<!-- NAVBAR (DESKTOP LENGKAP & MOBILE HAMBURGER) -->
+    <!-- NAVBAR PILL -->
     <header class="navbar-wrapper">
         <nav class="hero-navbar">
             <div class="nav-brand"><a href="#hero">KANCANA</a></div>
             
-            <!-- Menu Horizontal untuk Desktop -->
-            <ul class="nav-menu desktop-menu">
+            <ul class="desktop-menu">
                 <li><a href="#hero" class="nav-link active">Home</a></li>
                 <li><a href="#portfolio" class="nav-link">Portofolio</a></li>
                 <li><a href="#services" class="nav-link">Services</a></li>
                 <li><a href="#order" class="nav-link">Order</a></li>
             </ul>
 
-            <!-- Tombol IG untuk Desktop -->
-            <a href="https://instagram.com/Kancana.desain" target="_blank" class="nav-btn-ig desktop-ig">
+            <a href="https://instagram.com/Kancana.desain" target="_blank" class="desktop-ig">
                 @Kancana.desain
             </a>
 
-            <!-- Tombol Garis 3 Khusus Mobile -->
             <button class="mobile-menu-btn" id="menuToggle" aria-label="Menu">
                 <span></span>
                 <span></span>
                 <span></span>
             </button>
 
-            <!-- Popup Menu Dropdown Khusus Mobile -->
             <div class="nav-dropdown" id="navDropdown">
                 <a href="#hero" class="nav-link">Home</a>
                 <a href="#portfolio" class="nav-link">Portofolio</a>
@@ -59,21 +55,18 @@
         </nav>
     </header>
 
-    <!-- 1 & 2. HERO SECTION DENGAN KOTAK HITAM & LANYARD AUTO-SWING -->
+    <!-- HERO SECTION -->
     <section id="hero" class="hero-section">
         <div class="hero-box-container">
             
-            <!-- Canvas Lanyard -->
             <div class="hero-image-wrapper">
                 <canvas id="lanyardCanvas"></canvas>
             </div>
 
-            <!-- Teks Hero & Typing Effect -->
             <div class="hero-text-content">
                 <p class="hero-greeting">Halo! Kami <span>Kancana Desain</span></p>
                 <h1 class="hero-title">Desainer Grafis.</h1>
                 
-                <!-- 3. TYPING EFFECT PARAGRAPH -->
                 <div class="typewriter-container">
                     <p id="typewriterText"></p><span class="cursor-blink">|</span>
                 </div>
@@ -86,12 +79,12 @@
         </div>
     </section>
 
-    <!-- 4. PORTFOLIO SHOWCASE DENGAN MOCKUP HP & GLASSMORPHISM SLIDER -->
+    <!-- PORTFOLIO SECTION -->
     <section id="portfolio" class="section-container">
-        <h1 class="section-title text-center">Portfolio <span>Design</span></h1>
         
-        <!-- Filter Tabs -->
-        <div class="portfolio-tabs-wrapper">
+        <!-- Judul & Kategori Mandiri -->
+        <div class="portfolio-header-box">
+            <h1 class="section-title">Portfolio <span>Design</span></h1>
             <div class="tabs-pill" id="portfolioTabs">
                 <button class="tab-btn active" data-index="0">Produk</button>
                 <button class="tab-btn" data-index="1">Poster</button>
@@ -103,7 +96,7 @@
 
         <div class="portfolio-showcase-layout">
             
-            <!-- Mockup Smartphone Instagram (Floating) -->
+            <!-- Mockup HP Gambar Mandiri -->
             <div class="phone-mockup-wrapper">
                 <div class="phone-frame">
                     <div class="phone-header">
@@ -112,7 +105,7 @@
                         <i class="fa-regular fa-bell"></i>
                     </div>
                     <div class="phone-profile">
-                        <div class="profile-pic"><img src="https://picsum.photos/100/100?random=50" alt="Profile"></div>
+                        <div class="profile-pic"><img src="https://picsum.photos/100/100?random=50" alt="Kancana IG"></div>
                         <div class="profile-stats">
                             <div><strong>120</strong><span>Posts</span></div>
                             <div><strong>1.5K</strong><span>Followers</span></div>
@@ -121,41 +114,36 @@
                     </div>
                     <div class="phone-bio">
                         <strong>Kancana Desain</strong>
-                        <p>✨ Creative Design Studio<br>🚀 Bantu Brand & UMKM Naik Kelas<br>📩 DM / WA untuk Pemesanan</p>
+                        <p>✨ Creative Design Studio<br>🚀 Jasa Desain Grafis Profesional<br>📩 DM / WA untuk Pemesanan</p>
                     </div>
                     <div class="phone-grid-preview">
-                        <img src="https://picsum.photos/150/150?random=51" alt="Grid">
-                        <img src="https://picsum.photos/150/150?random=52" alt="Grid">
-                        <img src="https://picsum.photos/150/150?random=53" alt="Grid">
+                        <img src="https://picsum.photos/150/150?random=51" alt="Grid 1">
+                        <img src="https://picsum.photos/150/150?random=52" alt="Grid 2">
+                        <img src="https://picsum.photos/150/150?random=53" alt="Grid 3">
                     </div>
                     <div class="phone-ig-watermark">Instagram</div>
                 </div>
             </div>
 
-            <!-- Glassmorphism Portfolio Carousel Box -->
+            <!-- Glassmorphism Carousel 3D (Ngintip & Blur) -->
             <div class="glass-carousel-container">
                 <button class="carousel-arrow prev-btn" id="prevSlide"><i class="fa-solid fa-chevron-left"></i></button>
                 
-                <div class="carousel-track" id="carouselTrack">
-                    <div class="carousel-card active" data-title="Produk">
+                <div class="carousel-3d-track" id="carouselTrack">
+                    <div class="carousel-slide-item" data-title="Produk">
                         <img src="https://picsum.photos/500/600?random=61" alt="Produk">
-                        <div class="card-caption">Design Kemasan Produk</div>
                     </div>
-                    <div class="carousel-card" data-title="Poster">
+                    <div class="carousel-slide-item" data-title="Poster">
                         <img src="https://picsum.photos/500/600?random=62" alt="Poster">
-                        <div class="card-caption">Poster Event & Musik</div>
                     </div>
-                    <div class="carousel-card" data-title="Banner">
+                    <div class="carousel-slide-item" data-title="Banner">
                         <img src="https://picsum.photos/500/600?random=63" alt="Banner">
-                        <div class="card-caption">Banner Komersial</div>
                     </div>
-                    <div class="carousel-card" data-title="Logo">
+                    <div class="carousel-slide-item" data-title="Logo">
                         <img src="https://picsum.photos/500/600?random=64" alt="Logo">
-                        <div class="card-caption">Branding Identity Logo</div>
                     </div>
-                    <div class="carousel-card" data-title="Undangan">
+                    <div class="carousel-slide-item" data-title="Undangan">
                         <img src="https://picsum.photos/500/600?random=65" alt="Undangan">
-                        <div class="card-caption">Undangan Elegan</div>
                     </div>
                 </div>
 
@@ -169,7 +157,7 @@
         </p>
     </section>
 
-    <!-- 5. SERVICES DENGAN HORIZONTAL SCROLL MOBILE -->
+    <!-- SERVICES SECTION -->
     <section id="services" class="section-container">
         <div class="section-header">
             <h1 class="section-title">Layanan <span>Design Kami</span></h1>
@@ -188,12 +176,11 @@
         </div>
     </section>
 
-    <!-- 6 & 7. ORDER & VERTICAL AUTO-SCROLL TESTIMONIALS -->
+    <!-- ORDER & VERTICAL TESTIMONIALS -->
     <section id="order" class="section-container order-section">
         <div class="order-box-container">
             
             <div class="order-left-content">
-                <!-- Font Shuffling Text -->
                 <h2 class="dynamic-order-text" id="orderGlitch">ORDER?</h2>
                 <h1 class="order-main-title">Contact <br>Us.</h1>
                 
@@ -202,7 +189,7 @@
                         <i class="fa-brands fa-instagram"></i>
                         <span>Instagram</span>
                     </a>
-                    <a href="https://wa.me/6282331840485?text=Halo%20Kancana%20Desain,%20saya%20ingin%20konsultasi%20desain" target="_blank" class="order-btn wa">
+                    <a href="https://wa.me/6282331840485?text=Halo%20Kancana%20Desain,%20saya%20ingin%20pesan%20desain" target="_blank" class="order-btn wa">
                         <i class="fa-brands fa-whatsapp"></i>
                         <span>WhatsApp</span>
                     </a>
@@ -210,9 +197,10 @@
                 <p class="order-instruction-text">CLICK SALAH SATU ICON UNTUK MEMULAI PESANAN</p>
             </div>
 
-            <!-- Glassmorphic Testimonial Vertical Ticker -->
+            <!-- Ticker Testimoni Vertikal -->
             <div class="testimonial-glass-box" id="testiBox">
                 <div class="testimonial-vertical-track" id="testiTrack">
+                    <!-- Set 1 -->
                     <div class="testi-card">
                         <div class="testi-header">
                             <img src="https://i.pravatar.cc/100?img=33" alt="Avatar">
@@ -248,16 +236,30 @@
                         </div>
                         <p>"Design website nya bagus dan clean, pengerjaan cepat."</p>
                     </div>
+                    <!-- Duplicate untuk Seamless Infinite Loop -->
+                    <div class="testi-card">
+                        <div class="testi-header">
+                            <img src="https://i.pravatar.cc/100?img=33" alt="Avatar">
+                            <div><strong>cornercrocs</strong><div class="stars">★★★★★</div></div>
+                        </div>
+                        <p>"Wow, bagus sekali. saya puas dengan hasil ini, terimakasih kak!"</p>
+                    </div>
+                    <div class="testi-card">
+                        <div class="testi-header">
+                            <img src="https://i.pravatar.cc/100?img=12" alt="Avatar">
+                            <div><strong>Molfordan</strong><div class="stars">★★★★★</div></div>
+                        </div>
+                        <p>"Kelasss kawan, keren parah gilaa hasilnya rapi banget!"</p>
+                    </div>
                 </div>
             </div>
 
         </div>
     </section>
 
-    <!-- 9. FOOTER LENGKAP DENGAN SOFTWARE ICONS (TERMASUK COREL) -->
+    <!-- FOOTER -->
     <footer class="footer">
         <div class="footer-inner">
-            
             <div class="footer-brand-side">
                 <div class="software-badges">
                     <span class="badge-icon" title="CapCut"><i class="fa-solid fa-video"></i></span>
@@ -290,7 +292,6 @@
                     <a href="mailto:kancanadesain@gmail.com">Email Us</a>
                 </div>
             </div>
-
         </div>
         
         <div class="footer-bottom-bar">
@@ -298,6 +299,6 @@
         </div>
     </footer>
 
-    <script src="script.js?v=4.0"></script>
+    <script src="script.js?v=5.0"></script>
 </body>
 </html>
