@@ -5,26 +5,39 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Kancana Desain | Creative Design Studio</title>
     
+    <!-- FAVICON (Ganti assets/favicon.png dengan file logo Anda) -->
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Playfair+Display:ital,wght@1,700&family=Space+Mono:wght@700&family=Caveat:wght@700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=6.0">
+    <link rel="stylesheet" href="style.css?v=8.0">
 </head>
 <body class="grid-bg">
 
-    <!-- PRELOADER -->
-    <div id="preloader">
-        <div class="loader-content">
-            <div class="loader-percent" id="load-val">0%</div>
-            <div class="loader-bar-bg"><div class="loader-bar" id="load-progress"></div></div>
-            <p class="loader-text">JASA PEMBUATAN DESAIN GRAFIS</p>
-            <div class="loader-brand">KANCANA<span>DESAIN</span></div>
+    <!-- INTRO / PRELOADER PERSIS REFERENSI -->
+    <div id="intro">
+        <div id="particles"></div>
+        
+        <div class="loader">
+            <div id="loading-number">0%</div>
+            <div class="loading-bar">
+                <div id="loading-fill"></div>
+            </div>
         </div>
+
+        <div id="intro-tagline">JASA PEMBUATAN DESAIN GRAFIS</div>
+        <img id="intro-logo" src="assets/logo-navbar.png" alt="Kancana Logo" onerror="this.style.display='none'">
     </div>
 
     <!-- NAVBAR -->
     <header class="navbar-wrapper">
         <nav class="hero-navbar">
-            <div class="nav-brand"><a href="#hero">KANCANA</a></div>
+            <div class="nav-brand">
+                <a href="#hero">
+                    <img src="assets/logo-navbar.png" alt="Logo Kancana" class="nav-logo-img" onerror="this.style.display='none'; document.getElementById('navBrandText').style.display='block';">
+                    <span id="navBrandText" style="display:none;">KANCANA</span>
+                </a>
+            </div>
             
             <ul class="desktop-menu">
                 <li><a href="#hero" class="nav-link active">Home</a></li>
@@ -58,7 +71,7 @@
     </header>
 
     <!-- HERO SECTION -->
-    <section id="hero" class="hero-section">
+    <section id="hero" class="hero-section reveal">
         <div class="hero-box-container">
             <div class="hero-image-wrapper">
                 <canvas id="lanyardCanvas"></canvas>
@@ -80,21 +93,12 @@
     </section>
 
     <!-- PORTFOLIO SECTION -->
-    <section id="portfolio" class="section-container">
-        <div class="portfolio-header-box">
-            <h1 class="section-title">Portfolio <span>Design</span></h1>
-            <div class="tabs-pill" id="portfolioTabs">
-                <button class="tab-btn active" data-index="0">Produk</button>
-                <button class="tab-btn" data-index="1">Poster</button>
-                <button class="tab-btn" data-index="2">Banner</button>
-                <button class="tab-btn" data-index="3">Logo</button>
-                <button class="tab-btn" data-index="4">Undangan</button>
-            </div>
-        </div>
-
-        <div class="portfolio-showcase-layout">
-            <!-- Mockup Smartphone -->
+    <section id="portfolio" class="section-container reveal">
+        <div class="portfolio-container-layout">
+            
+            <!-- Mockup HP (Di Mobile otomatis berada di atas) -->
             <div class="phone-mockup-wrapper">
+                <!-- Bisa diganti dengan tag <img> file mockup Anda jika sudah jadi -->
                 <div class="phone-frame">
                     <div class="phone-header">
                         <i class="fa-solid fa-arrow-left"></i>
@@ -122,18 +126,23 @@
                 </div>
             </div>
 
-            <!-- Glass Carousel 3D -->
-            <div class="glass-carousel-container">
-                <button class="carousel-arrow prev-btn" id="prevSlide"><i class="fa-solid fa-chevron-left"></i></button>
-                <div class="carousel-3d-track" id="carouselTrack">
-                    <div class="carousel-slide-item" data-title="Produk"><img src="https://picsum.photos/500/600?random=61" alt="Produk"></div>
-                    <div class="carousel-slide-item" data-title="Poster"><img src="https://picsum.photos/500/600?random=62" alt="Poster"></div>
-                    <div class="carousel-slide-item" data-title="Banner"><img src="https://picsum.photos/500/600?random=63" alt="Banner"></div>
-                    <div class="carousel-slide-item" data-title="Logo"><img src="https://picsum.photos/500/600?random=64" alt="Logo"></div>
-                    <div class="carousel-slide-item" data-title="Undangan"><img src="https://picsum.photos/500/600?random=65" alt="Undangan"></div>
+            <!-- Bagian Kategori & Slider Portofolio -->
+            <div class="portfolio-main-content">
+                <div class="portfolio-header-box">
+                    <h1 class="section-title">Portfolio <span>Design</span></h1>
+                    <!-- Tombol Tabs dibuat otomatis via JavaScript -->
+                    <div class="tabs-pill" id="tabs"></div>
                 </div>
-                <button class="carousel-arrow next-btn" id="nextSlide"><i class="fa-solid fa-chevron-right"></i></button>
+
+                <!-- 3D Carousel Box -->
+                <div class="glass-carousel-container">
+                    <button class="carousel-arrow prev-btn" id="prevSlide"><i class="fa-solid fa-chevron-left"></i></button>
+                    <!-- Track gambar diisi otomatis via script.js -->
+                    <div class="carousel-3d-track" id="track"></div>
+                    <button class="carousel-arrow next-btn" id="nextSlide"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
             </div>
+
         </div>
 
         <p class="portfolio-ig-note">
@@ -141,8 +150,8 @@
         </p>
     </section>
 
-    <!-- SERVICES SECTION (GRID LENGKAP TANPA TERPOTONG) -->
-    <section id="services" class="section-container">
+    <!-- SERVICES SECTION -->
+    <section id="services" class="section-container reveal">
         <div class="section-header">
             <h1 class="section-title">Layanan <span>Design Kami</span></h1>
             <p class="section-subtitle">Semua layanan dilengkapi dengan konsultasi gratis dan revisi unlimited.</p>
@@ -160,8 +169,8 @@
         </div>
     </section>
 
-    <!-- SECTION PAKET HARGA (PRICING SECTION) -->
-    <section id="prices" class="section-container">
+    <!-- SECTION PRICING -->
+    <section id="prices" class="section-container reveal">
         <div class="section-header">
             <h1 class="section-title">Paket <span>Harga</span></h1>
             <p class="section-subtitle">Pilih Paket Harga Yang Sesuai Dengan Kebutuhan Anda! Harga mulai Rp25.000</p>
@@ -169,7 +178,6 @@
 
         <div class="pricing-container-box">
             <div class="pricing-grid">
-                <!-- Basic Card -->
                 <div class="pricing-card">
                     <div class="card-icon"><i class="fa-solid fa-cube"></i></div>
                     <h2>Basic</h2>
@@ -186,7 +194,6 @@
                     <a href="https://wa.me/6282331840485?text=Halo%20Kancana%20Desain,%20saya%20ingin%20pesan%20Paket%20Basic" target="_blank" class="card-btn">Pilih Paket</a>
                 </div>
 
-                <!-- Standard Card (POPULER) -->
                 <div class="pricing-card popular">
                     <div class="badge-popular">Populer</div>
                     <div class="card-icon"><i class="fa-solid fa-gem"></i></div>
@@ -204,7 +211,6 @@
                     <a href="https://wa.me/6282331840485?text=Halo%20Kancana%20Desain,%20saya%20ingin%20pesan%20Paket%20Standard" target="_blank" class="card-btn primary">Pilih Paket</a>
                 </div>
 
-                <!-- Premium Card -->
                 <div class="pricing-card">
                     <div class="card-icon"><i class="fa-solid fa-crown"></i></div>
                     <h2>Premium</h2>
@@ -224,8 +230,8 @@
         </div>
     </section>
 
-    <!-- ORDER & VERTICAL AUTO-SCROLL TESTIMONIALS -->
-    <section id="order" class="section-container order-section">
+    <!-- ORDER & TESTIMONIALS -->
+    <section id="order" class="section-container order-section reveal">
         <div class="order-box-container">
             <div class="order-left-content">
                 <h2 class="dynamic-order-text" id="orderGlitch">ORDER?</h2>
@@ -244,7 +250,7 @@
                 <p class="order-instruction-text">CLICK SALAH SATU ICON UNTUK MEMULAI PESANAN</p>
             </div>
 
-            <!-- Ticker Testimoni Vertikal CSS-Animation (Jalan Sendiri & Pause on Hover) -->
+            <!-- Ticker Testimoni Vertikal -->
             <div class="testimonial-glass-box">
                 <div class="testimonial-scroller">
                     <div class="testi-card">
@@ -282,7 +288,7 @@
                         </div>
                         <p>"Design website nya bagus dan clean, pengerjaan cepat."</p>
                     </div>
-                    <!-- Duplicate untuk Seamless Infinite Loop -->
+                    <!-- Duplicate untuk Loop Halus -->
                     <div class="testi-card">
                         <div class="testi-header">
                             <img src="https://i.pravatar.cc/100?img=33" alt="Avatar">
@@ -290,20 +296,13 @@
                         </div>
                         <p>"Wow, bagus sekali. saya puas dengan hasil ini, terimakasih kak!"</p>
                     </div>
-                    <div class="testi-card">
-                        <div class="testi-header">
-                            <img src="https://i.pravatar.cc/100?img=12" alt="Avatar">
-                            <div><strong>Molfordan</strong><div class="stars">★★★★★</div></div>
-                        </div>
-                        <p>"Kelasss kawan, keren parah gilaa hasilnya rapi banget!"</p>
-                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- FOOTER -->
-    <footer class="footer">
+    <footer class="footer reveal">
         <div class="footer-inner">
             <div class="footer-brand-side">
                 <div class="software-badges">
@@ -321,6 +320,7 @@
                     <a href="#hero">Home</a>
                     <a href="#portfolio">Portfolio</a>
                     <a href="#services">Services</a>
+                    <a href="#prices">Prices</a>
                     <a href="#order">Testimoni</a>
                 </div>
                 <div class="footer-col">
@@ -344,6 +344,6 @@
         </div>
     </footer>
 
-    <script src="script.js?v=6.0"></script>
+    <script src="script.js?v=8.0"></script>
 </body>
 </html>

@@ -1,31 +1,59 @@
 /* =====================================================================
-   KANCANA DESAIN - ENGINE V6.0 (MICRO-SWING & PHYSICS SYNC)
+   KANCANA DESAIN - DATA ENGINE V8.0
    ===================================================================== */
 
-// 1. PRELOADER
+/* ==========================================
+   1. DATA PORTOFOLIO (TAMBAH / UBAH GAMBAR DISINI)
+   ========================================== */
+const portfolioData = {
+    Produk: [
+        "https://picsum.photos/500/600?random=61",
+        "https://picsum.photos/500/600?random=62",
+        "https://picsum.photos/500/600?random=63"
+    ],
+    Poster: [
+        "https://picsum.photos/500/600?random=64",
+        "https://picsum.photos/500/600?random=65",
+        "https://picsum.photos/500/600?random=66",
+        "https://picsum.photos/500/600?random=67"
+    ],
+    Banner: [
+        "https://picsum.photos/500/600?random=68",
+        "https://picsum.photos/500/600?random=69"
+    ],
+    Logo: [
+        "https://picsum.photos/500/600?random=70",
+        "https://picsum.photos/500/600?random=71"
+    ],
+    Undangan: [
+        "https://picsum.photos/500/600?random=72"
+    ]
+};
+
+// PRELOADER / INTRO PROGRESS (HALUS & TENANG)
 window.addEventListener('DOMContentLoaded', () => {
     let progress = 0;
-    const progressVal = document.getElementById('load-val');
-    const progressBar = document.getElementById('load-progress');
-    const preloader = document.getElementById('preloader');
+    const loadNum = document.getElementById('loading-number');
+    const loadFill = document.getElementById('loading-fill');
+    const intro = document.getElementById('intro');
 
     const timer = setInterval(() => {
-        progress += Math.floor(Math.random() * 20) + 5;
+        progress += Math.floor(Math.random() * 4) + 2; // Berjalan santai
         if (progress > 100) progress = 100;
-        if (progressVal) progressVal.innerText = `${progress}%`;
-        if (progressBar) progressBar.style.width = `${progress}%`;
+        
+        if (loadNum) loadNum.innerText = `${progress}%`;
+        if (loadFill) loadFill.style.width = `${progress}%`;
 
         if (progress === 100) {
             clearInterval(timer);
             setTimeout(() => {
-                preloader.style.opacity = '0';
-                setTimeout(() => preloader.style.display = 'none', 500);
-            }, 200);
+                if (intro) intro.classList.add('hide');
+            }, 400);
         }
-    }, 30);
+    }, 45);
 });
 
-// NAVBAR MENU
+// NAVBAR MOBILE MENU
 const menuToggle = document.getElementById('menuToggle');
 const navDropdown = document.getElementById('navDropdown');
 if (menuToggle && navDropdown) {
@@ -37,7 +65,18 @@ if (menuToggle && navDropdown) {
     });
 }
 
-// LANYARD CANVAS (KONTRAST TINGGI & AYUNAN MIKRO SANGAT HALUS)
+// SMOOTH SCROLL REVEAL OBSERVER
+const reveals = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('active-reveal');
+        }
+    });
+}, { threshold: 0.12 });
+reveals.forEach(el => revealObserver.observe(el));
+
+// LANYARD CANVAS (KONTRAST & AYUNAN MIKRO HALUS)
 const canvas = document.getElementById('lanyardCanvas');
 const ctx = canvas.getContext('2d');
 
@@ -98,7 +137,7 @@ function buildChain() {
 }
 
 function integrate() {
-    const time = performance.now() * 0.0008; // Sangat pelan
+    const time = performance.now() * 0.0008;
     for (let i = 0; i < points.length; i++) {
         const p = points[i];
         if (p.pinned || p === dragged) continue;
@@ -109,9 +148,8 @@ function integrate() {
         p.x += vx;
         p.y += vy + GRAVITY;
 
-        // Amplitudo mikro sangat kecil (0.04) agar tidak liar
         if (!dragged) {
-            p.x += Math.sin(time + i * 0.2) * 0.04;
+            p.x += Math.sin(time + i * 0.2) * 0.04; // Micro swing
         }
     }
 }
@@ -172,7 +210,6 @@ function drawLanyard() {
     const LAN_W = 34;
     ctx.save();
     
-    // Tali Gelap Kontras
     ctx.beginPath();
     ctx.lineWidth = LAN_W;
     ctx.lineCap = "round";
@@ -181,12 +218,10 @@ function drawLanyard() {
     for (let i = 1; i <= HOOK_INDEX; i++) ctx.lineTo(points[i].x, points[i].y);
     ctx.stroke();
 
-    // Border Tali
     ctx.lineWidth = 1;
     ctx.strokeStyle = "#4b5563";
     ctx.stroke();
 
-    // Teks Logo
     ctx.fillStyle = "#ffffff";
     ctx.font = "800 9px 'Plus Jakarta Sans', sans-serif";
     for (let i = 1; i < HOOK_INDEX; i += 2) {
@@ -200,7 +235,6 @@ function drawLanyard() {
     }
     ctx.restore();
 
-    // Ring
     const hook = points[HOOK_INDEX];
     ctx.save();
     ctx.strokeStyle = "#d1d5db";
@@ -222,19 +256,16 @@ function drawCard() {
     ctx.shadowColor = 'rgba(0,0,0,0.7)';
     ctx.shadowBlur = 20;
 
-    // Card Surface
     ctx.fillStyle = "#fff";
     ctx.beginPath();
     ctx.roundRect(-w/2, 0, w, h, 16);
     ctx.fill();
 
-    // Clip Hole
     ctx.fillStyle = "#111";
     ctx.beginPath();
     ctx.roundRect(-18, 8, 36, 6, 3);
     ctx.fill();
 
-    // Foto
     if (profileImg.complete) {
         ctx.save();
         ctx.beginPath();
@@ -292,46 +323,72 @@ function typeLoop() {
 }
 typeLoop();
 
-// 3D CAROUSEL SLIDER ENGINE (PEEK & BLUR)
-const slideItems = document.querySelectorAll('.carousel-slide-item');
-const tabButtons = document.querySelectorAll('.tab-btn');
-let currentSlide = 0;
+/* ==========================================
+   2. GENERATE PORTOFOLIO SLIDER DARI OBJECT DATA
+   ========================================== */
+const tabsContainer = document.getElementById("tabs");
+const trackContainer = document.getElementById("track");
+const allSlides = [];
+let currentSlideIndex = 0;
 
-function update3DCarousel(idx) {
-    currentSlide = (idx + slideItems.length) % slideItems.length;
-    const prevIdx = (currentSlide - 1 + slideItems.length) % slideItems.length;
-    const nextIdx = (currentSlide + 1) % slideItems.length;
-
-    slideItems.forEach((item, i) => {
-        item.className = 'carousel-slide-item';
-        if (i === currentSlide) {
-            item.classList.add('active');
-        } else if (i === prevIdx) {
-            item.classList.add('prev-peek');
-        } else if (i === nextIdx) {
-            item.classList.add('next-peek');
-        }
-    });
-
-    tabButtons.forEach((btn, i) => {
-        btn.classList.toggle('active', i === currentSlide);
-    });
-}
-
-document.getElementById('nextSlide').addEventListener('click', () => update3DCarousel(currentSlide + 1));
-document.getElementById('prevSlide').addEventListener('click', () => update3DCarousel(currentSlide - 1));
-
-tabButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-        update3DCarousel(parseInt(btn.getAttribute('data-index')));
+// Flatten Semua Data Gambar
+Object.keys(portfolioData).forEach(category => {
+    portfolioData[category].forEach(src => {
+        allSlides.push({ category, src });
     });
 });
 
+// Generate Tombol Tabs
+Object.keys(portfolioData).forEach((category, i) => {
+    const btn = document.createElement("button");
+    btn.className = `tab-btn ${i === 0 ? 'active' : ''}`;
+    btn.textContent = category;
+    btn.onclick = () => {
+        const targetIdx = allSlides.findIndex(item => item.category === category);
+        if (targetIdx !== -1) {
+            updateCarousel(targetIdx);
+        }
+    };
+    tabsContainer.appendChild(btn);
+});
+
+// Generate Elemen Slide
+allSlides.forEach(item => {
+    const slide = document.createElement("div");
+    slide.className = "carousel-slide-item";
+    slide.innerHTML = `<img src="${item.src}" alt="${item.category}" loading="lazy">`;
+    trackContainer.appendChild(slide);
+});
+
+const slideElements = Array.from(trackContainer.children);
+
+function updateCarousel(idx) {
+    currentSlideIndex = (idx + allSlides.length) % allSlides.length;
+    const prevIdx = (currentSlideIndex - 1 + allSlides.length) % allSlides.length;
+    const nextIdx = (currentSlideIndex + 1) % allSlides.length;
+
+    slideElements.forEach((el, i) => {
+        el.className = 'carousel-slide-item';
+        if (i === currentSlideIndex) el.classList.add('active');
+        else if (i === prevIdx) el.classList.add('prev-peek');
+        else if (i === nextIdx) el.classList.add('next-peek');
+    });
+
+    // Update Tab Aktif Sesuai Kategori Gambar
+    const activeCat = allSlides[currentSlideIndex].category;
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.textContent === activeCat);
+    });
+}
+
+document.getElementById('nextSlide').addEventListener('click', () => updateCarousel(currentSlideIndex + 1));
+document.getElementById('prevSlide').addEventListener('click', () => updateCarousel(currentSlideIndex - 1));
+
 setInterval(() => {
-    update3DCarousel(currentSlide + 1);
+    updateCarousel(currentSlideIndex + 1);
 }, 4500);
 
-update3DCarousel(0);
+updateCarousel(0);
 
 // ORDER? FONT SHUFFLE
 const fonts = ["'Plus Jakarta Sans', sans-serif", "'Playfair Display', serif", "'Space Mono', monospace", "'Caveat', cursive"];
