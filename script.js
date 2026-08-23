@@ -1,5 +1,5 @@
 /* =====================================================================
-   KANCANA DESAIN - ENGINE V5.0
+   KANCANA DESAIN - ENGINE V6.0 (MICRO-SWING & PHYSICS SYNC)
    ===================================================================== */
 
 // 1. PRELOADER
@@ -37,7 +37,7 @@ if (menuToggle && navDropdown) {
     });
 }
 
-// 1 & 2. LANYARD INTERAKTIF DENGAN KONTRAST TINGGI & AYUNAN HALUS
+// LANYARD CANVAS (KONTRAST TINGGI & AYUNAN MIKRO SANGAT HALUS)
 const canvas = document.getElementById('lanyardCanvas');
 const ctx = canvas.getContext('2d');
 
@@ -98,7 +98,7 @@ function buildChain() {
 }
 
 function integrate() {
-    const time = performance.now() * 0.001; // Ayunan lambat
+    const time = performance.now() * 0.0008; // Sangat pelan
     for (let i = 0; i < points.length; i++) {
         const p = points[i];
         if (p.pinned || p === dragged) continue;
@@ -109,9 +109,9 @@ function integrate() {
         p.x += vx;
         p.y += vy + GRAVITY;
 
-        // Ayunan mikro sangat halus
+        // Amplitudo mikro sangat kecil (0.04) agar tidak liar
         if (!dragged) {
-            p.x += Math.sin(time + i * 0.3) * 0.15;
+            p.x += Math.sin(time + i * 0.2) * 0.04;
         }
     }
 }
@@ -131,7 +131,7 @@ function satisfyConstraints() {
     }
 }
 
-// Drag Physics
+// Dragging
 let dragged = null, pointer = { x: 0, y: 0 }, dragOffset = { x: 0, y: 0 };
 function getPointer(e) {
     const r = canvas.getBoundingClientRect();
@@ -172,7 +172,7 @@ function drawLanyard() {
     const LAN_W = 34;
     ctx.save();
     
-    // Gradasi Tali Kontras
+    // Tali Gelap Kontras
     ctx.beginPath();
     ctx.lineWidth = LAN_W;
     ctx.lineCap = "round";
@@ -181,29 +181,26 @@ function drawLanyard() {
     for (let i = 1; i <= HOOK_INDEX; i++) ctx.lineTo(points[i].x, points[i].y);
     ctx.stroke();
 
-    // Border Tali Perak
+    // Border Tali
     ctx.lineWidth = 1;
     ctx.strokeStyle = "#4b5563";
     ctx.stroke();
 
-    // Logo & Teks Kancana di Sepanjang Tali
+    // Teks Logo
     ctx.fillStyle = "#ffffff";
     ctx.font = "800 9px 'Plus Jakarta Sans', sans-serif";
     for (let i = 1; i < HOOK_INDEX; i += 2) {
         ctx.save();
         ctx.translate(points[i].x, points[i].y);
-        
-        // Ikon Pensil Kancana (Canvas Draw)
         ctx.beginPath();
         ctx.arc(-14, 0, 3, 0, Math.PI * 2);
         ctx.fill();
-        
         ctx.fillText("KANCANA", -6, 3);
         ctx.restore();
     }
     ctx.restore();
 
-    // Ring Besi Metalik
+    // Ring
     const hook = points[HOOK_INDEX];
     ctx.save();
     ctx.strokeStyle = "#d1d5db";
@@ -231,7 +228,7 @@ function drawCard() {
     ctx.roundRect(-w/2, 0, w, h, 16);
     ctx.fill();
 
-    // Lubang Clip
+    // Clip Hole
     ctx.fillStyle = "#111";
     ctx.beginPath();
     ctx.roundRect(-18, 8, 36, 6, 3);
@@ -266,7 +263,7 @@ function tick() {
 window.addEventListener('resize', resize);
 window.addEventListener('DOMContentLoaded', () => { resize(); buildChain(); tick(); });
 
-// 3. TYPEWRITER EFFECT
+// TYPEWRITER EFFECT
 const paragraphs = [
     "Kancana Desain adalah studio kreatif yang didirikan dengan visi untuk menyediakan layanan design grafis berkualitas tinggi yang terjangkau untuk semua kalangan. Kami percaya bahwa setiap bisnis dan individu berhak mendapatkan design yang profesional dan menarik.",
     "Dengan tim designer yang berpengalaman dan passionate, kami telah membantu ratusan klien dari berbagai industri untuk mewujudkan ide kreatif mereka menjadi karya design yang memukau.",
@@ -295,7 +292,7 @@ function typeLoop() {
 }
 typeLoop();
 
-// 4 & 5. 3D CAROUSEL SLIDER ENGINE (PEEK & BLUR)
+// 3D CAROUSEL SLIDER ENGINE (PEEK & BLUR)
 const slideItems = document.querySelectorAll('.carousel-slide-item');
 const tabButtons = document.querySelectorAll('.tab-btn');
 let currentSlide = 0;
@@ -336,7 +333,7 @@ setInterval(() => {
 
 update3DCarousel(0);
 
-// 6. ORDER? FONT SHUFFLE
+// ORDER? FONT SHUFFLE
 const fonts = ["'Plus Jakarta Sans', sans-serif", "'Playfair Display', serif", "'Space Mono', monospace", "'Caveat', cursive"];
 const glitchText = document.getElementById('orderGlitch');
 let fontIdx = 0;
@@ -344,27 +341,3 @@ setInterval(() => {
     fontIdx = (fontIdx + 1) % fonts.length;
     glitchText.style.fontFamily = fonts[fontIdx];
 }, 1000);
-
-// 7. VERTICAL TESTIMONIALS AUTO-SCROLL SEAMLESS
-const testiBox = document.getElementById('testiBox');
-const testiTrack = document.getElementById('testiTrack');
-let scrollPos = 0;
-let isHovered = false;
-
-testiBox.addEventListener('mouseenter', () => isHovered = true);
-testiBox.addEventListener('mouseleave', () => isHovered = false);
-testiBox.addEventListener('touchstart', () => isHovered = true, {passive: true});
-testiBox.addEventListener('touchend', () => isHovered = false);
-
-function loopTestimonials() {
-    if (!isHovered) {
-        scrollPos += 0.8;
-        // Reset saat mencapai setengah list (karena duplikat di HTML)
-        if (scrollPos >= testiTrack.scrollHeight / 2) {
-            scrollPos = 0;
-        }
-        testiBox.scrollTop = scrollPos;
-    }
-    requestAnimationFrame(loopTestimonials);
-}
-loopTestimonials();

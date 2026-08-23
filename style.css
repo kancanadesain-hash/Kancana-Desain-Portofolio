@@ -5,6 +5,7 @@
     --text-white: #ffffff;
     --text-gray: #9ba1ad;
     --accent-blue: #3b82f6;
+    --accent-glow: rgba(59, 130, 246, 0.35);
 }
 
 * {
@@ -71,7 +72,6 @@ body.grid-bg {
 }
 
 .nav-brand a { color: #fff; text-decoration: none; font-weight: 800; font-size: 1.15rem; letter-spacing: 1px; }
-
 .desktop-menu { display: flex; list-style: none; gap: 2rem; }
 .desktop-menu .nav-link { color: var(--text-gray); text-decoration: none; font-size: 0.92rem; font-weight: 600; transition: 0.25s; }
 .desktop-menu .nav-link:hover, .desktop-menu .nav-link.active { color: #fff; }
@@ -152,9 +152,10 @@ body.grid-bg {
 .hero-cta-btn:hover { background: var(--accent-blue); color: #fff; }
 
 /* PORTFOLIO SHOWCASE */
-.section-container { padding: 6rem 4%; max-width: 1150px; margin: 0 auto; }
+.section-container { padding: 5rem 4%; max-width: 1150px; margin: 0 auto; }
 .section-title { font-size: 2.8rem; font-weight: 800; text-align: center; }
 .section-title span { color: var(--accent-blue); }
+.section-subtitle { text-align: center; color: var(--text-gray); margin-top: 0.5rem; font-size: 1rem; }
 
 .portfolio-header-box {
     display: flex;
@@ -223,7 +224,7 @@ body.grid-bg {
 .phone-grid-preview img { width: 100%; height: 65px; object-fit: cover; border-radius: 4px; }
 .phone-ig-watermark { margin-top: auto; text-align: center; font-size: 1.1rem; font-family: 'Playfair Display', serif; font-weight: 700; }
 
-/* 3D Glass Carousel (Center Focus & Side-Peek Blur) */
+/* 3D Glass Carousel */
 .glass-carousel-container {
     position: relative;
     background: rgba(255, 255, 255, 0.03);
@@ -258,10 +259,8 @@ body.grid-bg {
     transform: scale(0.6);
     pointer-events: none;
 }
-
 .carousel-slide-item img { width: 100%; height: 100%; object-fit: cover; }
 
-/* Posisi Aktif Tengah */
 .carousel-slide-item.active {
     opacity: 1;
     transform: translateX(0) scale(1);
@@ -269,16 +268,12 @@ body.grid-bg {
     z-index: 5;
     pointer-events: auto;
 }
-
-/* Posisi Kiri Ngintip */
 .carousel-slide-item.prev-peek {
     opacity: 0.45;
     transform: translateX(-190px) scale(0.78);
     filter: blur(4px);
     z-index: 2;
 }
-
-/* Posisi Kanan Ngintip */
 .carousel-slide-item.next-peek {
     opacity: 0.45;
     transform: translateX(190px) scale(0.78);
@@ -305,22 +300,110 @@ body.grid-bg {
 .portfolio-ig-note { text-align: center; margin-top: 2rem; color: var(--text-gray); }
 .portfolio-ig-note a { color: var(--accent-blue); text-decoration: none; font-weight: 700; }
 
-/* SERVICES */
-.services-scroll-container { overflow-x: auto; padding: 1rem 0 2rem; scrollbar-width: none; }
-.services-scroll-container::-webkit-scrollbar { display: none; }
-.services-track { display: grid; grid-template-columns: repeat(6, 260px); gap: 1.5rem; }
+/* SERVICES (FIX DESKTOP TIDAK TERPOTONG) */
+.services-wrapper {
+    margin-top: 2.5rem;
+    width: 100%;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Desktop: 3 Kolom pas & rapi */
+    gap: 1.5rem;
+    width: 100%;
+}
+
 .service-box {
     background: var(--card-surface);
     border: 1px solid var(--border-dark);
     padding: 2.2rem 1.8rem;
     border-radius: 20px;
     text-align: left;
+    transition: 0.3s ease;
+}
+.service-box:hover {
+    border-color: var(--accent-blue);
+    transform: translateY(-4px);
 }
 .service-box i { font-size: 2.2rem; color: var(--accent-blue); margin-bottom: 1.2rem; display: block; }
-.service-box h3 { margin-bottom: 0.6rem; }
+.service-box h3 { margin-bottom: 0.6rem; font-size: 1.2rem; }
 .service-box p { color: var(--text-gray); font-size: 0.9rem; line-height: 1.5; }
 
-/* ORDER & TESTIMONIALS */
+/* PRICING CONTAINER & CARDS */
+.pricing-container-box {
+    margin-top: 3rem;
+    width: 100%;
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    align-items: center;
+}
+
+.pricing-card {
+    background: var(--card-surface);
+    border: 1px solid var(--border-dark);
+    border-radius: 24px;
+    padding: 2.8rem 2rem;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: 0.3s ease;
+}
+
+.pricing-card:hover {
+    border-color: #3b82f6;
+    transform: translateY(-5px);
+}
+
+.pricing-card.popular {
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 35px var(--accent-glow);
+    transform: scale(1.04);
+}
+
+.badge-popular {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    background: var(--accent-blue);
+    color: #fff;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 20px;
+}
+
+.card-icon { font-size: 2rem; color: var(--accent-blue); margin-bottom: 1rem; }
+.pricing-card h2 { font-size: 1.6rem; margin-bottom: 0.5rem; }
+
+.price-box { margin: 1.5rem 0; }
+.price-discount { text-decoration: line-through; color: #6b7280; font-size: 0.95rem; }
+.price-real { display: block; font-size: 2rem; font-weight: 800; }
+.price-real small { font-size: 0.85rem; color: var(--text-gray); font-weight: 400; }
+
+.pricing-features { list-style: none; margin-bottom: 2rem; flex-grow: 1; }
+.pricing-features li { display: flex; align-items: center; gap: 10px; color: var(--text-gray); font-size: 0.92rem; margin-bottom: 0.8rem; }
+.pricing-features li i { color: var(--accent-blue); font-size: 0.8rem; }
+
+.card-btn {
+    text-align: center;
+    padding: 0.85rem;
+    border-radius: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--text-white);
+    border: 1px solid var(--border-dark);
+    background: transparent;
+    transition: 0.3s;
+}
+.card-btn:hover { background: #1e293b; }
+.card-btn.primary { background: var(--accent-blue); border-color: var(--accent-blue); }
+.card-btn.primary:hover { background: #1d4ed8; }
+
+/* ORDER & TESTIMONIALS (AUTO-SCROLL CSS TICKER) */
 .order-box-container {
     background: var(--card-surface);
     border: 1px solid var(--border-dark);
@@ -350,7 +433,7 @@ body.grid-bg {
 .order-btn.wa:hover { background: #22c55e; color: #fff; }
 .order-instruction-text { font-size: 0.75rem; color: #666; letter-spacing: 1.5px; }
 
-/* Vertical Testimonial Ticker */
+/* Testimoni Ticker Vertikal Anti-Macet */
 .testimonial-glass-box {
     background: rgba(255, 255, 255, 0.03);
     backdrop-filter: blur(15px);
@@ -359,14 +442,25 @@ body.grid-bg {
     height: 380px;
     overflow: hidden;
     position: relative;
-    padding: 1.5rem;
+    padding: 1rem;
 }
-.testimonial-vertical-track {
+
+.testimonial-scroller {
     display: flex;
     flex-direction: column;
-    gap: 1.2rem;
-    transition: transform 0.1s linear;
+    gap: 1rem;
+    animation: verticalScrollTicker 16s linear infinite;
 }
+
+.testimonial-glass-box:hover .testimonial-scroller {
+    animation-play-state: paused;
+}
+
+@keyframes verticalScrollTicker {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-50%); }
+}
+
 .testi-card {
     background: #090b0e;
     border: 1px solid var(--border-dark);
@@ -403,33 +497,17 @@ body.grid-bg {
 .footer-col a:hover { color: #fff; }
 .footer-bottom-bar { text-align: center; color: #555; font-size: 0.85rem; border-top: 1px solid var(--border-dark); padding-top: 2rem; }
 
-/* ==========================================
-   MOBILE RESPONSIVE OVERRIDES (<= 768px)
-   ========================================== */
+/* MOBILE OVERRIDES (<= 768px) */
 @media (max-width: 768px) {
-    .navbar-wrapper {
-        top: 0.8rem;
-        padding: 0 12px;
-        width: 100%;
-        box-sizing: border-box;
-    }
-
-    .hero-navbar {
-        width: 100%;
-        max-width: 100%;
-        padding: 0.7rem 1.4rem;
-        border-radius: 30px;
-    }
-
+    .navbar-wrapper { top: 0.8rem; padding: 0 12px; }
+    .hero-navbar { width: 100%; padding: 0.7rem 1.4rem; border-radius: 30px; }
     .desktop-menu, .desktop-ig { display: none !important; }
     .mobile-menu-btn { display: flex; }
 
     .nav-dropdown {
         position: absolute;
         top: calc(100% + 10px);
-        left: 0;
-        right: 0;
-        width: 100%;
+        left: 0; right: 0; width: 100%;
         background: rgba(20, 23, 29, 0.98);
         backdrop-filter: blur(18px);
         border: 1px solid var(--border-dark);
@@ -456,6 +534,14 @@ body.grid-bg {
     .carousel-slide-item { width: 250px; height: 340px; }
     .carousel-slide-item.prev-peek { transform: translateX(-140px) scale(0.75); }
     .carousel-slide-item.next-peek { transform: translateX(140px) scale(0.75); }
+
+    /* Services di HP: Geser Horizontal */
+    .services-wrapper { overflow-x: auto; padding-bottom: 1rem; }
+    .services-grid { display: flex; gap: 1.2rem; width: max-content; }
+    .service-box { width: 260px; flex-shrink: 0; }
+
+    .pricing-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    .pricing-card.popular { transform: none; }
 
     .order-box-container { grid-template-columns: 1fr; padding: 2rem 1.2rem; text-align: center; }
     .order-pill-group { justify-content: center; }

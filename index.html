@@ -7,7 +7,7 @@
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Playfair+Display:ital,wght@1,700&family=Space+Mono:wght@700&family=Caveat:wght@700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=5.0">
+    <link rel="stylesheet" href="style.css?v=6.0">
 </head>
 <body class="grid-bg">
 
@@ -21,7 +21,7 @@
         </div>
     </div>
 
-    <!-- NAVBAR PILL -->
+    <!-- NAVBAR -->
     <header class="navbar-wrapper">
         <nav class="hero-navbar">
             <div class="nav-brand"><a href="#hero">KANCANA</a></div>
@@ -30,6 +30,7 @@
                 <li><a href="#hero" class="nav-link active">Home</a></li>
                 <li><a href="#portfolio" class="nav-link">Portofolio</a></li>
                 <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#prices" class="nav-link">Prices</a></li>
                 <li><a href="#order" class="nav-link">Order</a></li>
             </ul>
 
@@ -47,6 +48,7 @@
                 <a href="#hero" class="nav-link">Home</a>
                 <a href="#portfolio" class="nav-link">Portofolio</a>
                 <a href="#services" class="nav-link">Services</a>
+                <a href="#prices" class="nav-link">Prices</a>
                 <a href="#order" class="nav-link">Order</a>
                 <a href="https://instagram.com/Kancana.desain" target="_blank" class="nav-dropdown-ig">
                     <i class="fa-brands fa-instagram"></i> @Kancana.desain
@@ -58,7 +60,6 @@
     <!-- HERO SECTION -->
     <section id="hero" class="hero-section">
         <div class="hero-box-container">
-            
             <div class="hero-image-wrapper">
                 <canvas id="lanyardCanvas"></canvas>
             </div>
@@ -75,14 +76,11 @@
                     Portofolio <i class="fa-solid fa-arrow-down"></i>
                 </a>
             </div>
-
         </div>
     </section>
 
     <!-- PORTFOLIO SECTION -->
     <section id="portfolio" class="section-container">
-        
-        <!-- Judul & Kategori Mandiri -->
         <div class="portfolio-header-box">
             <h1 class="section-title">Portfolio <span>Design</span></h1>
             <div class="tabs-pill" id="portfolioTabs">
@@ -95,8 +93,7 @@
         </div>
 
         <div class="portfolio-showcase-layout">
-            
-            <!-- Mockup HP Gambar Mandiri -->
+            <!-- Mockup Smartphone -->
             <div class="phone-mockup-wrapper">
                 <div class="phone-frame">
                     <div class="phone-header">
@@ -125,31 +122,18 @@
                 </div>
             </div>
 
-            <!-- Glassmorphism Carousel 3D (Ngintip & Blur) -->
+            <!-- Glass Carousel 3D -->
             <div class="glass-carousel-container">
                 <button class="carousel-arrow prev-btn" id="prevSlide"><i class="fa-solid fa-chevron-left"></i></button>
-                
                 <div class="carousel-3d-track" id="carouselTrack">
-                    <div class="carousel-slide-item" data-title="Produk">
-                        <img src="https://picsum.photos/500/600?random=61" alt="Produk">
-                    </div>
-                    <div class="carousel-slide-item" data-title="Poster">
-                        <img src="https://picsum.photos/500/600?random=62" alt="Poster">
-                    </div>
-                    <div class="carousel-slide-item" data-title="Banner">
-                        <img src="https://picsum.photos/500/600?random=63" alt="Banner">
-                    </div>
-                    <div class="carousel-slide-item" data-title="Logo">
-                        <img src="https://picsum.photos/500/600?random=64" alt="Logo">
-                    </div>
-                    <div class="carousel-slide-item" data-title="Undangan">
-                        <img src="https://picsum.photos/500/600?random=65" alt="Undangan">
-                    </div>
+                    <div class="carousel-slide-item" data-title="Produk"><img src="https://picsum.photos/500/600?random=61" alt="Produk"></div>
+                    <div class="carousel-slide-item" data-title="Poster"><img src="https://picsum.photos/500/600?random=62" alt="Poster"></div>
+                    <div class="carousel-slide-item" data-title="Banner"><img src="https://picsum.photos/500/600?random=63" alt="Banner"></div>
+                    <div class="carousel-slide-item" data-title="Logo"><img src="https://picsum.photos/500/600?random=64" alt="Logo"></div>
+                    <div class="carousel-slide-item" data-title="Undangan"><img src="https://picsum.photos/500/600?random=65" alt="Undangan"></div>
                 </div>
-
                 <button class="carousel-arrow next-btn" id="nextSlide"><i class="fa-solid fa-chevron-right"></i></button>
             </div>
-
         </div>
 
         <p class="portfolio-ig-note">
@@ -157,15 +141,15 @@
         </p>
     </section>
 
-    <!-- SERVICES SECTION -->
+    <!-- SERVICES SECTION (GRID LENGKAP TANPA TERPOTONG) -->
     <section id="services" class="section-container">
         <div class="section-header">
             <h1 class="section-title">Layanan <span>Design Kami</span></h1>
             <p class="section-subtitle">Semua layanan dilengkapi dengan konsultasi gratis dan revisi unlimited.</p>
         </div>
 
-        <div class="services-scroll-container">
-            <div class="services-track">
+        <div class="services-wrapper">
+            <div class="services-grid">
                 <div class="service-box"><i class="fa-solid fa-shapes"></i><h3>Design Logo</h3><p>Logo unik & memorable representasi brand Anda.</p></div>
                 <div class="service-box"><i class="fa-solid fa-box-open"></i><h3>Design Kemasan</h3><p>Kemasan produk menarik penunjang nilai jual.</p></div>
                 <div class="service-box"><i class="fa-solid fa-panorama"></i><h3>Design Banner</h3><p>Promosi event & usaha yang eye-catching.</p></div>
@@ -176,10 +160,73 @@
         </div>
     </section>
 
-    <!-- ORDER & VERTICAL TESTIMONIALS -->
+    <!-- SECTION PAKET HARGA (PRICING SECTION) -->
+    <section id="prices" class="section-container">
+        <div class="section-header">
+            <h1 class="section-title">Paket <span>Harga</span></h1>
+            <p class="section-subtitle">Pilih Paket Harga Yang Sesuai Dengan Kebutuhan Anda! Harga mulai Rp25.000</p>
+        </div>
+
+        <div class="pricing-container-box">
+            <div class="pricing-grid">
+                <!-- Basic Card -->
+                <div class="pricing-card">
+                    <div class="card-icon"><i class="fa-solid fa-cube"></i></div>
+                    <h2>Basic</h2>
+                    <div class="price-box">
+                        <span class="price-discount">Rp35K</span>
+                        <span class="price-real">Rp25.000 <small>/Design</small></span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> 2x Revisi</li>
+                        <li><i class="fa-solid fa-check"></i> Estimasi Pengerjaan 1-2 Hari</li>
+                        <li><i class="fa-solid fa-check"></i> Export JPG/PNG Resolusi Tinggi</li>
+                        <li><i class="fa-solid fa-plus"></i> +Rp5.000 Pengerjaan Kilat</li>
+                    </ul>
+                    <a href="https://wa.me/6282331840485?text=Halo%20Kancana%20Desain,%20saya%20ingin%20pesan%20Paket%20Basic" target="_blank" class="card-btn">Pilih Paket</a>
+                </div>
+
+                <!-- Standard Card (POPULER) -->
+                <div class="pricing-card popular">
+                    <div class="badge-popular">Populer</div>
+                    <div class="card-icon"><i class="fa-solid fa-gem"></i></div>
+                    <h2>Standard</h2>
+                    <div class="price-box">
+                        <span class="price-discount">Rp55K</span>
+                        <span class="price-real">Rp40.000 <small>/Design</small></span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> 5x Revisi</li>
+                        <li><i class="fa-solid fa-check"></i> Estimasi Pengerjaan 1-2 Hari</li>
+                        <li><i class="fa-solid fa-check"></i> Master File & Mockup 3D</li>
+                        <li><i class="fa-solid fa-plus"></i> +Rp5.000 Pengerjaan Kilat</li>
+                    </ul>
+                    <a href="https://wa.me/6282331840485?text=Halo%20Kancana%20Desain,%20saya%20ingin%20pesan%20Paket%20Standard" target="_blank" class="card-btn primary">Pilih Paket</a>
+                </div>
+
+                <!-- Premium Card -->
+                <div class="pricing-card">
+                    <div class="card-icon"><i class="fa-solid fa-crown"></i></div>
+                    <h2>Premium</h2>
+                    <div class="price-box">
+                        <span class="price-discount">Rp90K</span>
+                        <span class="price-real">Rp70.000 <small>/Design</small></span>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> Unlimited Revisi Kecil</li>
+                        <li><i class="fa-solid fa-check"></i> Prioritas Pengerjaan (24 Jam)</li>
+                        <li><i class="fa-solid fa-check"></i> Full Master File (PSD/CDR/AI)</li>
+                        <li><i class="fa-solid fa-check"></i> Hak Cipta Komersial Bebas</li>
+                    </ul>
+                    <a href="https://wa.me/6282331840485?text=Halo%20Kancana%20Desain,%20saya%20ingin%20pesan%20Paket%20Premium" target="_blank" class="card-btn">Pilih Paket</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ORDER & VERTICAL AUTO-SCROLL TESTIMONIALS -->
     <section id="order" class="section-container order-section">
         <div class="order-box-container">
-            
             <div class="order-left-content">
                 <h2 class="dynamic-order-text" id="orderGlitch">ORDER?</h2>
                 <h1 class="order-main-title">Contact <br>Us.</h1>
@@ -197,10 +244,9 @@
                 <p class="order-instruction-text">CLICK SALAH SATU ICON UNTUK MEMULAI PESANAN</p>
             </div>
 
-            <!-- Ticker Testimoni Vertikal -->
-            <div class="testimonial-glass-box" id="testiBox">
-                <div class="testimonial-vertical-track" id="testiTrack">
-                    <!-- Set 1 -->
+            <!-- Ticker Testimoni Vertikal CSS-Animation (Jalan Sendiri & Pause on Hover) -->
+            <div class="testimonial-glass-box">
+                <div class="testimonial-scroller">
                     <div class="testi-card">
                         <div class="testi-header">
                             <img src="https://i.pravatar.cc/100?img=33" alt="Avatar">
@@ -253,7 +299,6 @@
                     </div>
                 </div>
             </div>
-
         </div>
     </section>
 
@@ -299,6 +344,6 @@
         </div>
     </footer>
 
-    <script src="script.js?v=5.0"></script>
+    <script src="script.js?v=6.0"></script>
 </body>
 </html>
