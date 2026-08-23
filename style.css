@@ -1,9 +1,9 @@
 :root {
-    --bg-dark: #0b0d10;
-    --card-dark: #13171f;
-    --border-dark: #202632;
+    --bg-dark: #0e1014;
+    --card-surface: #181b22;
+    --border-dark: rgba(255, 255, 255, 0.08);
     --text-white: #ffffff;
-    --text-gray: #9ca3af;
+    --text-gray: #9ba1ad;
     --accent-blue: #3b82f6;
 }
 
@@ -15,8 +15,13 @@
     scroll-behavior: smooth;
 }
 
-body {
+/* 8. GRID DI SEMUA HALAMAN */
+body.grid-bg {
     background-color: var(--bg-dark);
+    background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 44px 44px;
     color: var(--text-white);
     overflow-x: hidden;
 }
@@ -27,18 +32,20 @@ body {
     top: 0; left: 0; width: 100%; height: 100%;
     background: var(--bg-dark);
     display: flex; justify-content: center; align-items: center;
-    z-index: 9999;
+    z-index: 99999;
     transition: opacity 0.5s ease;
 }
 .loader-content { text-align: center; }
 .loader-percent { font-size: 3.5rem; font-weight: 800; }
-.loader-bar-bg { width: 240px; height: 4px; background: #1e2430; margin: 1rem auto; border-radius: 2px; }
+.loader-bar-bg { width: 240px; height: 4px; background: #222; margin: 1rem auto; border-radius: 2px; }
 .loader-bar { width: 0%; height: 100%; background: #fff; transition: width 0.1s; }
 .loader-text { font-size: 0.75rem; letter-spacing: 2px; color: var(--text-gray); }
 .loader-brand { font-weight: 800; margin-top: 5px; }
 .loader-brand span { color: var(--accent-blue); }
 
-/* NAVBAR PILL */
+/* ==========================================
+   NAVBAR (DESKTOP FLOATING PILL)
+   ========================================== */
 .navbar-wrapper {
     position: fixed;
     top: 1.5rem;
@@ -47,437 +54,497 @@ body {
     display: flex;
     justify-content: center;
     z-index: 1000;
+    padding: 0 1.5rem;
 }
 
-.navbar {
-    background: rgba(18, 21, 27, 0.85);
-    backdrop-filter: blur(12px);
+.hero-navbar {
+    width: 100%;
+    max-width: 950px;
+    background: rgba(24, 27, 34, 0.85);
+    backdrop-filter: blur(15px);
     border: 1px solid var(--border-dark);
-    padding: 0.6rem 2rem;
+    padding: 0.6rem 1.8rem;
     border-radius: 40px;
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 2.5rem;
+    position: relative;
 }
 
-.nav-brand a { color: #fff; text-decoration: none; font-weight: 800; font-size: 1.1rem; }
-.nav-menu { display: flex; list-style: none; gap: 1.8rem; }
-.nav-link { color: var(--text-gray); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: 0.3s; }
-.nav-link.active, .nav-link:hover { color: #fff; }
-.nav-btn-ig {
-    background: #fff;
-    color: #000;
+.nav-brand a {
+    color: #fff;
     text-decoration: none;
-    padding: 0.45rem 1.1rem;
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: 1px;
+}
+
+/* Menu Navigasi Desktop */
+.desktop-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.desktop-menu .nav-link {
+    color: var(--text-gray);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 600;
+    transition: 0.25s ease;
+}
+
+.desktop-menu .nav-link:hover,
+.desktop-menu .nav-link.active {
+    color: #ffffff;
+}
+
+.nav-btn-ig.desktop-ig {
+    background: #ffffff;
+    color: #000000;
+    text-decoration: none;
+    padding: 0.45rem 1.2rem;
     border-radius: 20px;
     font-size: 0.85rem;
     font-weight: 700;
+    transition: 0.25s;
 }
 
-/* HERO SECTION & GRID PATTERN */
+.nav-btn-ig.desktop-ig:hover {
+    background: var(--accent-blue);
+    color: #fff;
+}
+
+/* Sembunyikan Tombol Garis 3 & Dropdown di Layar Desktop */
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.mobile-menu-btn span {
+    width: 26px;
+    height: 2.5px;
+    background: #ffffff;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.nav-dropdown {
+    display: none;
+}
+
+/* ==========================================
+   RESPONSIF MOBILE (LAYAR <= 768px)
+   ========================================== */
+@media (max-width: 768px) {
+    .navbar-wrapper {
+        top: 0.8rem;
+        padding: 0 1rem;
+    }
+
+    .hero-navbar {
+        padding: 0.7rem 1.4rem;
+        border-radius: 30px;
+    }
+
+    /* Sembunyikan Menu & Tombol IG Desktop di Layar HP */
+    .desktop-menu,
+    .desktop-ig {
+        display: none !important;
+    }
+
+    /* Tampilkan Tombol Garis 3 */
+    .mobile-menu-btn {
+        display: flex;
+    }
+
+    /* Dropdown Menu Saat Garis 3 Diklik di HP */
+    .nav-dropdown {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        right: 0;
+        width: 100%;
+        background: rgba(24, 27, 34, 0.96);
+        backdrop-filter: blur(18px);
+        border: 1px solid var(--border-dark);
+        border-radius: 20px;
+        padding: 1.4rem;
+        display: none;
+        flex-direction: column;
+        gap: 14px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+        z-index: 2000;
+    }
+
+    .nav-dropdown.show {
+        display: flex;
+    }
+
+    .nav-dropdown a {
+        color: var(--text-gray);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1rem;
+    }
+
+    .nav-dropdown a:hover {
+        color: #fff;
+    }
+
+    .nav-dropdown-ig {
+        color: var(--accent-blue) !important;
+        border-top: 1px solid var(--border-dark);
+        padding-top: 10px;
+        margin-top: 4px;
+    }
+}
+/* 2. HERO KOTAK CONTAINER */
 .hero-section {
-    position: relative;
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 6rem 5% 3rem;
-    overflow: hidden;
+    padding: 7rem 5% 3rem;
 }
 
-.hero-grid-pattern {
-    position: absolute;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background-image: 
-        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-    background-size: 40px 40px;
-    z-index: 1;
-}
-
-.container {
-    position: relative;
-    z-index: 2;
+.hero-box-container {
+    background: var(--card-surface);
+    border: 1px solid var(--border-dark);
+    border-radius: 36px;
+    width: 100%;
+    max-width: 1100px;
+    padding: 3rem;
     display: grid;
     grid-template-columns: 1fr 1.2fr;
-    gap: 2rem;
+    gap: 2.5rem;
     align-items: center;
-    width: 100%;
-    max-width: 1200px;
-    min-height: 600px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
 }
 
-/* WADAH CANVAS LANYARD */
 .hero-image-wrapper {
     position: relative;
     width: 100%;
-    height: 600px;
+    height: 520px;
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
 }
 
 #lanyardCanvas {
-    position: absolute;
-    top: 0;
-    left: 0;
     width: 100%;
     height: 100%;
     cursor: grab;
     touch-action: none;
 }
-
 #lanyardCanvas.dragging { cursor: grabbing; }
 
-.drag-hint {
-    position: absolute;
-    bottom: 20px;
-    font-size: 0.8rem;
-    color: var(--text-gray);
-    background: rgba(0,0,0,0.5);
-    padding: 4px 12px;
-    border-radius: 12px;
-    pointer-events: none;
-    transition: opacity 0.3s;
-}
-
-/* HERO TEXT */
-.hero-greeting { color: var(--text-gray); font-size: 1.1rem; }
+.hero-text-content { text-align: left; }
+.hero-greeting { color: var(--text-gray); font-size: 1.15rem; }
 .hero-greeting span { color: #fff; font-weight: 700; }
-.hero-title { font-size: 3.8rem; font-weight: 800; line-height: 1.15; margin: 0.8rem 0 1.2rem; }
-.hero-title span { color: var(--accent-blue); }
-.hero-desc { color: var(--text-gray); line-height: 1.6; margin-bottom: 2rem; }
+.hero-title { font-size: 3.8rem; font-weight: 800; line-height: 1.1; margin: 0.6rem 0 1.2rem; }
 
-.hero-cta-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+/* 3. TYPEWRITER BOX */
+.typewriter-container {
+    min-height: 140px;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: flex-start;
+}
+#typewriterText {
+    color: var(--text-gray);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    display: inline;
+}
+.cursor-blink {
+    color: var(--accent-blue);
+    font-weight: 800;
+    font-size: 1.2rem;
+    animation: blink 0.8s infinite;
+}
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
 .hero-cta-btn {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 0.85rem 1.8rem;
+    padding: 0.9rem 2.2rem;
+    background: #fff;
+    color: #000;
     font-weight: 700;
     text-decoration: none;
-    border-radius: 30px;
+    border-radius: 40px;
     transition: 0.3s;
 }
-.hero-cta-btn.primary { background: #fff; color: #000; }
-.hero-cta-btn.primary:hover { background: var(--accent-blue); color: #fff; }
-.hero-cta-btn.secondary { background: var(--card-dark); border: 1px solid var(--border-dark); color: #fff; }
-.hero-cta-btn.secondary:hover { border-color: #22c55e; color: #22c55e; }
+.hero-cta-btn:hover { background: var(--accent-blue); color: #fff; }
 
-/* SERVICES & PORTFOLIO */
-.section-container { padding: 5rem 8%; max-width: 1200px; margin: 0 auto; }
-.section-header { text-align: center; margin-bottom: 3rem; }
-.section-title { font-size: 2.5rem; font-weight: 800; margin-bottom: 0.8rem; }
+/* 4. PORTFOLIO SHOWCASE & GLASSMORPHISM */
+.section-container { padding: 6rem 5%; max-width: 1150px; margin: 0 auto; }
+.section-title { font-size: 2.8rem; font-weight: 800; }
 .section-title span { color: var(--accent-blue); }
-.section-subtitle { color: var(--text-gray); }
+.text-center { text-align: center; }
 
-.services-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1.5rem;
-}
-
-.service-card {
-    background: var(--card-dark);
+.portfolio-tabs-wrapper { display: flex; justify-content: center; margin: 2rem 0 3rem; }
+.tabs-pill {
+    background: var(--card-surface);
     border: 1px solid var(--border-dark);
-    padding: 2rem;
-    border-radius: 14px;
-    transition: 0.3s;
+    padding: 6px;
+    border-radius: 40px;
+    display: flex;
+    gap: 8px;
 }
-.service-card:hover { border-color: var(--accent-blue); transform: translateY(-4px); }
-.service-card i { font-size: 2rem; color: var(--accent-blue); margin-bottom: 1rem; }
-.service-card h3 { margin-bottom: 0.5rem; }
-.service-card p { color: var(--text-gray); font-size: 0.9rem; }
-
-.filter-tabs { display: flex; justify-content: center; gap: 0.8rem; margin-top: 1.5rem; flex-wrap: wrap; }
 .tab-btn {
-    background: var(--card-dark);
-    border: 1px solid var(--border-dark);
+    background: transparent;
+    border: none;
     color: var(--text-gray);
-    padding: 0.5rem 1.2rem;
-    border-radius: 20px;
+    padding: 0.6rem 1.6rem;
+    border-radius: 30px;
     font-weight: 600;
     cursor: pointer;
+    transition: 0.3s;
 }
 .tab-btn.active, .tab-btn:hover { background: #fff; color: #000; }
 
-.portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
-.gallery-card { position: relative; height: 320px; border-radius: 14px; overflow: hidden; border: 1px solid var(--border-dark); }
-.gallery-card img { width: 100%; height: 100%; object-fit: cover; }
-.card-overlay { position: absolute; bottom: 0; left: 0; width: 100%; padding: 1rem; background: linear-gradient(to top, rgba(0,0,0,0.85), transparent); font-weight: 700; }
-
-/* ORDER & TESTIMONIAL */
-.order-layout {
+.portfolio-showcase-layout {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 320px 1fr;
     gap: 3rem;
     align-items: center;
-    background: var(--card-dark);
-    border: 1px solid var(--border-dark);
-    padding: 4rem 3rem;
-    border-radius: 24px;
 }
 
-.order-sub { color: var(--accent-blue); font-weight: 700; letter-spacing: 2px; }
-.order-heading { font-size: 3.5rem; font-weight: 800; line-height: 1.1; margin: 0.5rem 0 2rem; }
-.order-heading span { color: var(--accent-blue); }
+/* Smartphone Mockup */
+.phone-mockup-wrapper {
+    display: flex;
+    justify-content: center;
+    animation: floatPhone 4s ease-in-out infinite;
+}
+@keyframes floatPhone {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
 
-.contact-buttons { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
-.contact-pill {
-    padding: 0.85rem 1.6rem;
-    border-radius: 12px;
-    background: #090a0d;
+.phone-frame {
+    width: 280px;
+    height: 520px;
+    background: #000;
+    border-radius: 36px;
+    border: 8px solid #282c34;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.8);
+}
+.phone-header { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 1rem; }
+.phone-profile { display: flex; gap: 12px; align-items: center; margin-bottom: 0.8rem; }
+.profile-pic img { width: 48px; height: 48px; border-radius: 50%; }
+.profile-stats { display: flex; gap: 12px; text-align: center; font-size: 0.75rem; }
+.profile-stats strong { display: block; font-size: 0.9rem; }
+.phone-bio { font-size: 0.75rem; line-height: 1.4; margin-bottom: 1rem; }
+.phone-grid-preview { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.phone-grid-preview img { width: 100%; height: 75px; object-fit: cover; border-radius: 4px; }
+.phone-ig-watermark { margin-top: auto; text-align: center; font-size: 1.2rem; font-family: 'Playfair Display', serif; font-weight: 700; }
+
+/* Glassmorphism Carousel */
+.glass-carousel-container {
+    position: relative;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border-dark);
+    border-radius: 28px;
+    height: 480px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 1.5rem;
+}
+.carousel-track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+.carousel-card {
+    position: absolute;
+    width: 320px;
+    height: 420px;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: 0.5s ease;
+    opacity: 0;
+    transform: scale(0.8);
+    pointer-events: none;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+}
+.carousel-card.active {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+    z-index: 2;
+}
+.carousel-card img { width: 100%; height: 100%; object-fit: cover; }
+.card-caption {
+    position: absolute;
+    bottom: 0; left: 0; width: 100%;
+    padding: 1rem;
+    background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+    font-weight: 700;
+}
+.carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255,255,255,0.2);
+    border: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: #fff;
+    cursor: pointer;
+    z-index: 10;
+}
+.prev-btn { left: 15px; }
+.next-btn { right: 15px; }
+
+.portfolio-ig-note { text-align: center; margin-top: 2rem; color: var(--text-gray); }
+.portfolio-ig-note a { color: var(--accent-blue); text-decoration: none; font-weight: 700; }
+
+/* 5. SERVICES SCROLL */
+.services-scroll-container {
+    overflow-x: auto;
+    padding: 1rem 0 2rem;
+    scrollbar-width: thin;
+}
+.services-track {
+    display: grid;
+    grid-template-columns: repeat(6, 260px);
+    gap: 1.5rem;
+}
+.service-box {
+    background: var(--card-surface);
+    border: 1px solid var(--border-dark);
+    padding: 2.2rem 1.8rem;
+    border-radius: 20px;
+    text-align: left;
+}
+.service-box i { font-size: 2.2rem; color: var(--accent-blue); margin-bottom: 1.2rem; display: block; }
+.service-box h3 { font-size: 1.2rem; margin-bottom: 0.6rem; }
+.service-box p { color: var(--text-gray); font-size: 0.9rem; line-height: 1.5; }
+
+/* 6 & 7. ORDER & VERTICAL TESTIMONIALS */
+.order-box-container {
+    background: var(--card-surface);
+    border: 1px solid var(--border-dark);
+    border-radius: 36px;
+    padding: 4rem;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.dynamic-order-text {
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+    transition: font-family 0.3s;
+    color: #fff;
+    margin-bottom: 0.3rem;
+}
+.order-main-title { font-size: 4rem; font-weight: 800; line-height: 1.1; margin-bottom: 2rem; }
+
+.order-pill-group { display: flex; gap: 1.2rem; margin-bottom: 1.8rem; }
+.order-btn {
+    padding: 0.9rem 1.8rem;
+    border-radius: 16px;
+    background: #0e1014;
     border: 1px solid var(--border-dark);
     color: #fff;
     text-decoration: none;
     font-weight: 700;
-    display: flex; align-items: center; gap: 8px;
-    transition: 0.3s;
+    display: flex; align-items: center; gap: 10px;
 }
-.contact-pill.ig:hover { background: #fff; color: #000; }
-.contact-pill.wa:hover { background: #22c55e; color: #fff; }
-.order-hint { font-size: 0.75rem; color: #666; letter-spacing: 1px; }
+.order-btn.ig:hover { background: #fff; color: #000; }
+.order-btn.wa:hover { background: #22c55e; color: #fff; }
+.order-instruction-text { font-size: 0.75rem; color: #666; letter-spacing: 1.5px; }
 
-.testi-right { display: flex; flex-direction: column; gap: 1rem; }
-.review-card { background: #090a0d; border: 1px solid var(--border-dark); padding: 1.2rem; border-radius: 14px; }
-.review-user { display: flex; justify-content: space-between; margin-bottom: 0.4rem; font-size: 0.9rem; }
-.stars { color: #f59e0b; }
-.review-card p { color: var(--text-gray); font-size: 0.85rem; }
+/* Vertical Testimonial Glass Ticker */
+.testimonial-glass-box {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--border-dark);
+    border-radius: 24px;
+    height: 380px;
+    overflow: hidden;
+    position: relative;
+    padding: 1.5rem;
+}
+.testimonial-vertical-track {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+.testi-card {
+    background: #0e1014;
+    border: 1px solid var(--border-dark);
+    padding: 1.2rem;
+    border-radius: 16px;
+}
+.testi-header { display: flex; gap: 10px; align-items: center; margin-bottom: 0.5rem; }
+.testi-header img { width: 36px; height: 36px; border-radius: 50%; }
+.stars { color: #f59e0b; font-size: 0.8rem; }
+.testi-card p { color: var(--text-gray); font-size: 0.85rem; line-height: 1.4; }
 
-/* FOOTER */
-.footer { text-align: center; padding: 3rem; color: #555; font-size: 0.85rem; border-top: 1px solid var(--border-dark); }
+/* 9. FOOTER DENGAN BADGE SOFTWARE */
+.footer {
+    border-top: 1px solid var(--border-dark);
+    padding: 5rem 5% 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.footer-inner {
+    display: grid;
+    grid-template-columns: 1.3fr 2fr;
+    gap: 4rem;
+    margin-bottom: 3rem;
+}
+.software-badges { display: flex; gap: 12px; margin-bottom: 1.2rem; }
+.badge-icon {
+    width: 44px;
+    height: 44px;
+    background: #181b22;
+    border: 1px solid var(--border-dark);
+    border-radius: 12px;
+    display: flex; justify-content: center; align-items: center;
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+.ps-badge { color: #31a8ff; }
+.cdr-badge { color: #78be20; font-size: 0.9rem; }
+.footer-desc { color: var(--text-gray); font-size: 0.9rem; line-height: 1.6; }
 
-/* RESPONSIVE */
-@media(max-width: 850px) {
-    .hero-container, .order-layout { grid-template-columns: 1fr; text-align: center; }
-    .hero-image-wrapper { height: 450px; }
+.footer-links-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.footer-col h3 { font-size: 1.05rem; margin-bottom: 1.2rem; }
+.footer-col a { display: block; color: var(--text-gray); text-decoration: none; font-size: 0.9rem; margin-bottom: 0.7rem; }
+.footer-col a:hover { color: #fff; }
+.footer-bottom-bar { text-align: center; color: #555; font-size: 0.85rem; border-top: 1px solid var(--border-dark); padding-top: 2rem; }
+
+/* RESPONSIVE MOBILE */
+@media (max-width: 850px) {
+    .hero-box-container { grid-template-columns: 1fr; padding: 2rem 1.5rem; text-align: center; }
+    .hero-image-wrapper { height: 420px; }
     .hero-title { font-size: 2.8rem; }
-    .contact-buttons, .hero-cta-group { justify-content: center; }
-    .navbar { display: none; }
-}
-
-/* ===================================================
-   MOBILE RESPONSIVE OVERRIDES (KANCANA DESAIN)
-   =================================================== */
-
-@media screen and (max-width: 768px) {
-
-    /* 1. GLOBAL RESET & SCROLL FIX */
-    html {
-        width: 100%;
-        overflow-x: hidden !important;
-        overflow-y: auto !important;
-        scroll-behavior: smooth;
-        scroll-snap-type: none !important;
-    }
-
-    body {
-        width: 100%;
-        min-height: 100vh;
-        overflow-x: hidden !important;
-        overflow-y: auto !important;
-    }
-
-    section {
-        width: 100%;
-        max-width: 100%;
-        overflow: hidden;
-    }
-
-    #portfolio {
-        overflow: visible;
-    }
-
-    * {
-        max-width: 100%;
-        box-sizing: border-box;
-    }
-
-    img, canvas, svg {
-        max-width: 100%;
-        height: auto;
-        display: block;
-    }
-
-    /* Matikan custom cursor di layar sentuh */
-    .cursor-dot, .cursor-circle {
-        display: none !important;
-    }
-
-    /* 2. NAVBAR MOBILE */
-    .navbar-wrapper {
-        top: 0.8rem;
-        padding: 0 16px;
-    }
-
-    .navbar {
-        width: 100%;
-        justify-content: space-between;
-        padding: 0.7rem 1.4rem;
-        gap: 0;
-    }
-
-    .nav-menu {
-        display: none; /* Sembunyikan link teks agar ringkas */
-    }
-
-    .nav-btn-ig {
-        padding: 0.4rem 0.9rem;
-        font-size: 0.8rem;
-    }
-
-    /* 3. HERO & LANYARD CANVAS DI HP */
-    .hero-section {
-        padding: 6rem 18px 3rem;
-        min-height: auto;
-    }
-
-    .container.hero-container {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 1.5rem;
-        min-height: auto;
-    }
-
-    .hero-image-wrapper {
-        width: 100%;
-        height: 380px; /* Tinggi canvas pas untuk mobile */
-        margin-top: -20px;
-    }
-
-    #lanyardCanvas {
-        width: 100%;
-        height: 100%;
-    }
-
-    .hero-text-content {
-        text-align: center;
-        width: 100%;
-    }
-
-    .hero-greeting {
-        font-size: 1rem;
-    }
-
-    .hero-title {
-        font-size: 2.6rem;
-        letter-spacing: -1px;
-        line-height: 1.1;
-        margin: 0.5rem 0 1rem;
-    }
-
-    .hero-desc {
-        font-size: 0.95rem;
-        line-height: 1.6;
-        margin-bottom: 1.8rem;
-        padding: 0 5px;
-    }
-
-    .hero-cta-group {
-        justify-content: center;
-        flex-direction: column;
-        width: 100%;
-        gap: 0.8rem;
-    }
-
-    .hero-cta-btn {
-        width: 100%;
-        justify-content: center;
-        padding: 0.9rem 1.5rem;
-    }
-
-    /* 4. SERVICES & PORTFOLIO */
-    .section-container {
-        padding: 4rem 18px;
-    }
-
-    .section-title {
-        font-size: 2rem;
-    }
-
-    .filter-tabs {
-        gap: 6px;
-    }
-
-    .tab-btn {
-        padding: 0.45rem 1rem;
-        font-size: 0.85rem;
-    }
-
-    .portfolio-grid {
-        grid-template-columns: 1fr; /* 1 Kolom kartu penuh di HP */
-        gap: 1.2rem;
-    }
-
-    .gallery-card {
-        height: 360px;
-    }
-
-    /* 5. CONTACT & TESTIMONIAL MOBILE */
-    .order-layout {
-        display: flex;
-        flex-direction: column;
-        padding: 2.5rem 1.2rem;
-        gap: 2rem;
-        border-radius: 20px;
-    }
-
-    .order-left {
-        text-align: center;
-    }
-
-    .order-heading {
-        font-size: 2.8rem;
-        margin: 0.4rem 0 1.5rem;
-    }
-
-    .contact-buttons {
-        display: flex;
-        flex-direction: row;
-        justify-content: center;
-        gap: 10px;
-        width: 100%;
-    }
-
-    .contact-pill {
-        flex: 1;
-        justify-content: center;
-        padding: 0.9rem 0.5rem;
-        font-size: 0.85rem;
-        border-radius: 12px;
-    }
-
-    .contact-pill i {
-        font-size: 1.2rem;
-    }
-
-    .order-hint {
-        margin-top: 1rem;
-        font-size: 0.72rem;
-    }
-
-    .testi-right {
-        width: 100%;
-        gap: 0.8rem;
-    }
-
-    .review-card {
-        padding: 1rem;
-        border-radius: 12px;
-    }
-
-    .review-user {
-        font-size: 0.85rem;
-    }
-
-    .review-card p {
-        font-size: 0.8rem;
-    }
-
-    /* 6. FOOTER */
-    .footer {
-        padding: 3rem 18px 2rem;
-        font-size: 0.8rem;
-    }
+    .typewriter-container { min-height: 160px; justify-content: center; }
+    .portfolio-showcase-layout { grid-template-columns: 1fr; }
+    .phone-mockup-wrapper { display: none; } /* Fokus galeri di mobile */
+    .order-box-container { grid-template-columns: 1fr; padding: 2rem 1.5rem; text-align: center; }
+    .order-pill-group { justify-content: center; }
+    .footer-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .footer-links-grid { grid-template-columns: 1fr 1fr; }
 }
