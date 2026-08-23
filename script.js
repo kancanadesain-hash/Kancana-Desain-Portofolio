@@ -82,7 +82,7 @@ const ctx = canvas.getContext('2d');
 
 const profileImg = new Image();
 profileImg.crossOrigin = "anonymous";
-profileImg.src = "assets/gambar-profil..webp";
+profileImg.src = "assets/gambar-profil.webp";
 
 // --- TAMBAHKAN BARIS INI UNTUK LOGO TALI LANYARD ---
 const lanyardLogo = new Image();
@@ -280,25 +280,61 @@ function drawCard() {
     ctx.shadowColor = 'rgba(0,0,0,0.7)';
     ctx.shadowBlur = 20;
 
+    // 1. Background Kartu Putih
     ctx.fillStyle = "#fff";
     ctx.beginPath();
     ctx.roundRect(-w/2, 0, w, h, 16);
     ctx.fill();
 
+    // 2. Lubang Clip
     ctx.fillStyle = "#111";
     ctx.beginPath();
     ctx.roundRect(-18, 8, 36, 6, 3);
     ctx.fill();
 
-    if (profileImg.complete) {
+    // 3. Area Kotak Foto
+    const targetX = -w/2 + 12;
+    const targetY = 26;
+    const targetW = w - 24;
+    const targetH = h * 0.65;
+
+    // Background placeholder foto
+    ctx.fillStyle = "#1e222a";
+    ctx.beginPath();
+    ctx.roundRect(targetX, targetY, targetW, targetH, 8);
+    ctx.fill();
+
+    // 4. Render Foto dengan Logika OBJECT-FIT: COVER (Proporsional & Anti-Pipih)
+    if (profileImg.complete && profileImg.naturalWidth > 0 && profileImg.naturalHeight > 0) {
         ctx.save();
         ctx.beginPath();
-        ctx.roundRect(-w/2 + 12, 26, w - 24, h * 0.65, 8);
+        ctx.roundRect(targetX, targetY, targetW, targetH, 8);
         ctx.clip();
-        ctx.drawImage(profileImg, -w/2 + 12, 26, w - 24, h * 0.65);
+
+        const imgW = profileImg.naturalWidth;
+        const imgH = profileImg.naturalHeight;
+        const targetRatio = targetW / targetH;
+        const imgRatio = imgW / imgH;
+
+        let renderW, renderH, offsetX, offsetY;
+
+        if (imgRatio > targetRatio) {
+            renderH = targetH;
+            renderW = targetH * imgRatio;
+            offsetX = targetX - (renderW - targetW) / 2;
+            offsetY = targetY;
+        } else {
+            renderW = targetW;
+            renderH = targetW / imgRatio;
+            offsetX = targetX;
+            offsetY = targetY - (renderH - targetH) / 2;
+        }
+
+        ctx.drawImage(profileImg, offsetX, offsetY, renderW, renderH);
         ctx.restore();
     }
 
+    // 5. Footer Teks Kartu
     ctx.fillStyle = "#000";
     ctx.font = "800 16px sans-serif";
     ctx.textAlign = "center";
