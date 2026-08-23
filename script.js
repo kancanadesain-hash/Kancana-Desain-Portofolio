@@ -82,7 +82,7 @@ const ctx = canvas.getContext('2d');
 
 const profileImg = new Image();
 profileImg.crossOrigin = "anonymous";
-profileImg.src = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&auto=format&fit=crop&q=80";
+profileImg.src = "assets/gambar-profil.png";
 
 // --- TAMBAHKAN BARIS INI UNTUK LOGO TALI LANYARD ---
 const lanyardLogo = new Image();
