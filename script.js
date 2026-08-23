@@ -84,6 +84,11 @@ const profileImg = new Image();
 profileImg.crossOrigin = "anonymous";
 profileImg.src = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&auto=format&fit=crop&q=80";
 
+// --- TAMBAHKAN BARIS INI UNTUK LOGO TALI LANYARD ---
+const lanyardLogo = new Image();
+lanyardLogo.crossOrigin = "anonymous";
+lanyardLogo.src = "assets/logo-lanyard.png"; // Ganti dengan nama file logo Kancana Anda
+
 let width = 0, height = 0, dpr = 1;
 const GRAVITY = 0.5;
 const DAMPING = 0.985;
@@ -210,6 +215,7 @@ function drawLanyard() {
     const LAN_W = 34;
     ctx.save();
     
+    // 1. Gambar Pita Tali Gelap
     ctx.beginPath();
     ctx.lineWidth = LAN_W;
     ctx.lineCap = "round";
@@ -218,23 +224,41 @@ function drawLanyard() {
     for (let i = 1; i <= HOOK_INDEX; i++) ctx.lineTo(points[i].x, points[i].y);
     ctx.stroke();
 
+    // 2. Garis Tepi/Border Tali
     ctx.lineWidth = 1;
     ctx.strokeStyle = "#4b5563";
     ctx.stroke();
 
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "800 9px 'Plus Jakarta Sans', sans-serif";
+    // 3. CETAK LOGO KANCANA DI SEPANJANG TALI (Bukan Teks)
+    const logoWidth = 26;  // Lebar logo di tali (bisa disesuaikan)
+    const logoHeight = 22; // Tinggi logo di tali (bisa disesuaikan)
+
     for (let i = 1; i < HOOK_INDEX; i += 2) {
         ctx.save();
         ctx.translate(points[i].x, points[i].y);
-        ctx.beginPath();
-        ctx.arc(-14, 0, 3, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillText("KANCANA", -6, 3);
+
+        // Jika logo gambar sudah siap/termuat, gambar logo:
+        if (lanyardLogo.complete && lanyardLogo.naturalWidth !== 0) {
+            ctx.drawImage(
+                lanyardLogo,
+                -logoWidth / 2,
+                -logoHeight / 2,
+                logoWidth,
+                logoHeight
+            );
+        } else {
+            // Placeholder cadangan jika gambar belum dimuat
+            ctx.fillStyle = "#ffffff";
+            ctx.beginPath();
+            ctx.arc(0, 0, 4, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
         ctx.restore();
     }
     ctx.restore();
 
+    // 4. Ring Besi Pengait
     const hook = points[HOOK_INDEX];
     ctx.save();
     ctx.strokeStyle = "#d1d5db";
