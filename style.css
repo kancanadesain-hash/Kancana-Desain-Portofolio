@@ -256,6 +256,18 @@ body.grid-bg {
 .tab-btn.active, .tab-btn:hover { background: #fff; color: #000; }
 
 /* Mockup HP */
+
+/* Styling Gambar Mockup Kustom */
+.custom-mockup-img {
+    width: 100%;
+    max-width: 280px;  /* Lebar maksimal gambar di desktop */
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.7)); /* Efek bayangan realistis */
+    display: block;
+    margin: 0 auto;
+}
+
 .phone-mockup-wrapper {
     display: flex;
     justify-content: center;
