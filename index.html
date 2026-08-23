@@ -5,107 +5,112 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kancana Desain | Creative Design Studio</title>
     
-    <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=3.0">
 </head>
 <body>
-
-    <!-- Custom Cursor -->
-    <div class="cursor-dot" id="cursorDot"></div>
-    <div class="cursor-circle" id="cursorCircle"></div>
 
     <!-- PRELOADER -->
     <div id="preloader">
         <div class="loader-content">
             <div class="loader-percent" id="load-val">0%</div>
             <div class="loader-bar-bg"><div class="loader-bar" id="load-progress"></div></div>
-            <p class="loader-text">JASA PEMBUATAN DESAIN GRAFIS</p>
+            <p class="loader-text">CREATIVE DESIGN STUDIO</p>
             <div class="loader-brand">KANCANA<span>DESAIN</span></div>
         </div>
     </div>
 
-    <!-- NAVBAR PILL -->
+    <!-- NAVBAR -->
     <header class="navbar-wrapper">
         <nav class="navbar">
             <div class="nav-brand"><a href="#hero">KANCANA</a></div>
             <ul class="nav-menu">
                 <li><a href="#hero" class="nav-link active">Home</a></li>
-                <li><a href="#portfolio" class="nav-link">Portofolio</a></li>
                 <li><a href="#services" class="nav-link">Services</a></li>
-                <li><a href="#order" class="nav-link">Order</a></li>
+                <li><a href="#portfolio" class="nav-link">Portofolio</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#contact" class="nav-link">Order</a></li>
             </ul>
             <a href="https://instagram.com/Kancana.desain" target="_blank" class="nav-btn-ig">@Kancana.desain</a>
         </nav>
     </header>
 
-    <!-- HERO DENGAN KARTU ID FISIKA (BISA DITARIK) -->
+    <!-- HERO SECTION -->
     <section id="hero" class="hero-section">
         <div class="hero-grid-pattern"></div>
-        <div class="hero-container">
+        <div class="container hero-container">
             
-            <!-- Simulasi ID Card Gantung -->
-            <div class="id-card-wrapper" id="idCardWrapper">
-                <div class="lanyard-strap">
-                    <div class="strap-text">KANCANA DESAIN</div>
-                    <div class="strap-clip"></div>
-                </div>
-                <div class="id-card" id="idCard">
-                    <div class="id-hole"></div>
-                    <div class="id-photo">
-                        <img src="https://picsum.photos/300/380?grayscale" alt="Kancana Desain Profile">
-                    </div>
-                    <div class="id-badge-text">Studio</div>
-                </div>
+            <!-- Canvas Wadah Lanyard ID Card Fisika -->
+            <div class="hero-image-wrapper">
+                <canvas id="lanyardCanvas"></canvas>
+                <div id="hint" class="drag-hint">Tarik kartu di atas 👆</div>
             </div>
 
             <!-- Teks Hero -->
             <div class="hero-text-content">
                 <p class="hero-greeting">Halo! Kami <span>Kancana Desain</span></p>
-                <h1 class="hero-title">Creative <br>Design Studio.</h1>
-                <p class="hero-desc">Melayani pembuatan visual branding, banner, logo, kemasan, hingga feed sosial media profesional untuk bisnis Anda.</p>
-                <a href="#portfolio" class="hero-cta-btn">
-                    Portofolio <i class="fa-solid fa-arrow-down"></i>
-                </a>
+                <h1 class="hero-title">Creative <br><span>Design Studio.</span></h1>
+                <p class="hero-desc">Melayani pembuatan visual branding, banner, poster, logo, kemasan produk, hingga feed sosial media profesional untuk bisnis Anda.</p>
+                <div class="hero-cta-group">
+                    <a href="#portfolio" class="hero-cta-btn primary">
+                        Portofolio <i class="fa-solid fa-arrow-down"></i>
+                    </a>
+                    <a href="https://wa.me/6282331840485?text=Halo%20Kancana%20Desain,%20saya%20ingin%20konsultasi%20desain" target="_blank" class="hero-cta-btn secondary">
+                        <i class="fa-brands fa-whatsapp"></i> Konsultasi Gratis
+                    </a>
+                </div>
             </div>
 
+        </div>
+    </section>
+
+    <!-- SERVICES MINI SECTION -->
+    <section id="services" class="section-container">
+        <div class="section-header">
+            <h1 class="section-title">Layanan <span>Design Kami</span></h1>
+            <p class="section-subtitle">Semua layanan dilengkapi dengan konsultasi gratis dan revisi unlimited.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card"><i class="fa-solid fa-shapes"></i><h3>Design Logo</h3><p>Logo unik & memorable representasi brand.</p></div>
+            <div class="service-card"><i class="fa-solid fa-box-open"></i><h3>Design Kemasan</h3><p>Meningkatkan daya jual produk Anda.</p></div>
+            <div class="service-card"><i class="fa-solid fa-panorama"></i><h3>Design Banner</h3><p>Promosi event menarik & eye-catching.</p></div>
+            <div class="service-card"><i class="fa-solid fa-image"></i><h3>Design Poster</h3><p>Komposisi visual kuat dan komunikatif.</p></div>
+            <div class="service-card"><i class="fa-solid fa-tags"></i><h3>Stiker & Label</h3><p>Visual kreatif untuk branding produk.</p></div>
+            <div class="service-card"><i class="fa-solid fa-ellipsis"></i><h3>Layanan Lainnya</h3><p>Kebutuhan desain grafis kustom lainnya.</p></div>
         </div>
     </section>
 
     <!-- PORTFOLIO SECTION -->
     <section id="portfolio" class="section-container">
         <div class="section-header">
-            <h1 class="section-title">Portfolio <span>Design</span></h1>
+            <h1 class="section-title">Portfolio <span>Showcase</span></h1>
             <div class="filter-tabs">
                 <button class="tab-btn active" data-filter="all">Semua</button>
                 <button class="tab-btn" data-filter="logo">Logo</button>
                 <button class="tab-btn" data-filter="kemasan">Kemasan</button>
                 <button class="tab-btn" data-filter="banner">Banner</button>
-                <button class="tab-btn" data-filter="poster">Poster</button>
             </div>
         </div>
 
         <div class="portfolio-grid" id="portfolioGallery">
             <div class="gallery-card" data-category="logo">
-                <img src="https://picsum.photos/400/450?random=21" alt="Logo">
+                <img src="https://picsum.photos/400/450?random=31" alt="Logo">
                 <div class="card-overlay"><span>Logo Branding</span></div>
             </div>
             <div class="gallery-card" data-category="kemasan">
-                <img src="https://picsum.photos/400/450?random=22" alt="Kemasan">
-                <div class="card-overlay"><span>Design Kemasan</span></div>
+                <img src="https://picsum.photos/400/450?random=32" alt="Kemasan">
+                <div class="card-overlay"><span>Kemasan Produk</span></div>
             </div>
             <div class="gallery-card" data-category="banner">
-                <img src="https://picsum.photos/400/450?random=23" alt="Banner">
+                <img src="https://picsum.photos/400/450?random=33" alt="Banner">
                 <div class="card-overlay"><span>Banner Event</span></div>
-            </div>
-            <div class="gallery-card" data-category="poster">
-                <img src="https://picsum.photos/400/450?random=24" alt="Poster">
-                <div class="card-overlay"><span>Poster Promo</span></div>
             </div>
         </div>
     </section>
 
-    <!-- ORDER & TESTIMONIAL SECTION -->
-    <section id="order" class="section-container order-section">
+    <!-- CONTACT & ORDER -->
+    <section id="contact" class="section-container">
         <div class="order-layout">
             <div class="order-left">
                 <span class="order-sub">Order?</span>
@@ -124,27 +129,18 @@
                 <p class="order-hint">CLICK SALAH SATU ICON UNTUK MEMULAI PESANAN</p>
             </div>
 
-            <!-- Testimoni Review Floating Box -->
+            <!-- Testimoni Box -->
             <div class="testi-right">
                 <div class="review-card">
-                    <div class="review-user">
-                        <strong>cornercrocs</strong>
-                        <div class="stars">★★★★★</div>
-                    </div>
+                    <div class="review-user"><strong>cornercrocs</strong><div class="stars">★★★★★</div></div>
                     <p>"Wow, bagus sekali. saya puas dengan hasil ini, terimakasih kak!"</p>
                 </div>
                 <div class="review-card">
-                    <div class="review-user">
-                        <strong>Molfordan</strong>
-                        <div class="stars">★★★★★</div>
-                    </div>
+                    <div class="review-user"><strong>Molfordan</strong><div class="stars">★★★★★</div></div>
                     <p>"Kelasss kawan, keren parah gilaa hasilnya rapi banget!"</p>
                 </div>
                 <div class="review-card">
-                    <div class="review-user">
-                        <strong>Nazifah</strong>
-                        <div class="stars">★★★★★</div>
-                    </div>
+                    <div class="review-user"><strong>Nazifah</strong><div class="stars">★★★★★</div></div>
                     <p>"Thank u so much yaa, sangat gercep dan komunikatif!"</p>
                 </div>
             </div>
@@ -156,6 +152,7 @@
         <p>© 2026 Kancana Desain. All Rights Reserved.</p>
     </footer>
 
-    <script src="script.js"></script>
+    <!-- SCRIPT LANYARD VERLET PHYSICS -->
+    <script src="script.js?v=3.0"></script>
 </body>
 </html>
