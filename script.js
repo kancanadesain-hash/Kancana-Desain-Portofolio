@@ -26,7 +26,7 @@ const portfolioData = {
         "https://picsum.photos/500/600?random=71"
     ],
     Undangan: [
-        "https://picsum.photos/500/600?random=72"
+        "assets/tema-kitab.jpg"
     ]
 };
 
