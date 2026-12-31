@@ -8,23 +8,45 @@
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png">
     <link rel="shortcut icon" href="assets/favicon.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=9.0">
+    <link rel="stylesheet" href="style.css?v=9.1">
 </head>
-<body class="portfolio-page-body">
+<body class="portfolio-page-body" style="background-color:#0b0d12; color:#ffffff; margin:0;">
 
-    <!-- Navbar -->
+    <!-- Navbar (Struktur disamakan dengan index.html) -->
     <nav class="navbar">
-        <a href="index.html" class="nav-brand">
-            <img src="assets/logo.png" alt="Kancana Desain" class="nav-logo">
+        <a href="index.html" class="brand-logo">
+            <!-- Samakan src ini dengan logo yang ada di index.html Anda -->
+            <img src="assets/logo-navbar.png" alt="Kancana Desain" style="height:36px;">
         </a>
-        <div class="nav-links">
-            <a href="index.html">Home</a>
-            <a href="portofolio.html" class="active">Portofolio</a>
-            <a href="index.html#services">Services</a>
-            <a href="index.html#prices">Prices</a>
-            <a href="index.html#order">Order</a>
+
+        <ul class="desktop-menu">
+            <li><a href="index.html#hero" class="nav-link">Home</a></li>
+            <li><a href="portofolio.html" class="nav-link active">Portofolio</a></li>
+            <li><a href="index.html#services" class="nav-link">Services</a></li>
+            <li><a href="index.html#prices" class="nav-link">Prices</a></li>
+            <li><a href="index.html#order" class="nav-link">Order</a></li>
+        </ul>
+
+        <a href="https://instagram.com/Kancana.desain" target="_blank" class="desktop-ig">
+            @Kancana.desain
+        </a>
+
+        <button class="mobile-menu-btn" id="menuToggle" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="nav-dropdown" id="navDropdown">
+            <a href="index.html#hero" class="nav-link">Home</a>
+            <a href="portofolio.html" class="nav-link active">Portofolio</a>
+            <a href="index.html#services" class="nav-link">Services</a>
+            <a href="index.html#prices" class="nav-link">Prices</a>
+            <a href="index.html#order" class="nav-link">Order</a>
+            <a href="https://instagram.com/Kancana.desain" target="_blank" class="nav-dropdown-ig">
+                <i class="fa-brands fa-instagram"></i> @Kancana.desain
+            </a>
         </div>
-        <a href="https://instagram.com/kancana.desain" target="_blank" class="nav-ig-btn">@Kancana.desain</a>
     </nav>
 
     <!-- Header & Filter Kategori -->
@@ -58,8 +80,7 @@
         <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Berikutnya"><i class="fa-solid fa-chevron-right"></i></button>
     </div>
 
-    <!-- Script utama (memakai portfolioData yang sama) -->
-    <script src="script.js?v=9.0"></script>
+    <script src="script.js?v=9.1"></script>
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             if (typeof portfolioData === "undefined") return;
