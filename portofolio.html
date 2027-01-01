@@ -9,6 +9,62 @@
     <link rel="shortcut icon" href="assets/favicon.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="style.css?v=9.1">
+
+    <style>
+        /* Merapikan Navbar khusus halaman Portofolio */
+        .navbar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(92%, 1100px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 22px;
+            background: rgba(17, 20, 26, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 999px;
+            z-index: 1000;
+            box-sizing: border-box;
+        }
+        .navbar .brand-logo {
+            display: flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+        .navbar .brand-logo img {
+            height: 32px;
+            width: auto;
+            display: block;
+        }
+        .navbar .desktop-menu {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .navbar .desktop-ig {
+            text-decoration: none;
+            background: #ffffff;
+            color: #0b0d12;
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            white-space: nowrap;
+        }
+        @media (max-width: 768px) {
+            .navbar .desktop-menu,
+            .navbar .desktop-ig {
+                display: none;
+            }
+        }
+    </style>
 </head>
 <body class="portfolio-page-body" style="background-color:#0b0d12; color:#ffffff; margin:0;">
 
