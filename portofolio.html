@@ -76,6 +76,91 @@
                 display: none;
             }
         }
+
+        /* Footer khusus halaman Portofolio */
+        .site-footer {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 24px 40px;
+            color: #9ca3af;
+        }
+        .footer-divider {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            margin-bottom: 48px;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 48px;
+        }
+        .footer-tools {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .tool-box {
+            width: 42px;
+            height: 42px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 1rem;
+        }
+        .tool-box img {
+            width: 22px;
+            height: 22px;
+            object-fit: contain;
+        }
+        .footer-desc {
+            font-size: 0.9rem;
+            line-height: 1.65;
+            max-width: 340px;
+            color: #b0b7c3;
+            margin: 0;
+        }
+        .footer-col h4 {
+            color: #ffffff;
+            font-size: 0.95rem;
+            margin: 0 0 16px;
+        }
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+        .footer-col ul a {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s ease;
+        }
+        .footer-col ul a:hover {
+            color: #ffffff;
+        }
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 24px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #6b7280;
+        }
+        @media (max-width: 768px) {
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+                gap: 28px;
+            }
+            .footer-brand {
+                grid-column: 1 / -1;
+            }
+        }
     </style>
 </head>
 <body class="portfolio-page-body" margin:0;">
@@ -136,7 +221,49 @@
         <!-- Grid Galeri -->
         <div class="gallery-grid" id="galleryGrid"></div>
     </main>
+    <!-- FOOTER -->
+    <footer class="footer reveal">
+        <div class="footer-inner">
+            <div class="footer-brand-side">
+                <div class="software-badges">
+		    <span class="badge-icon"><img src="assets/icon-ps.png" alt="Photoshop" style="width:24px;"></span>
+                    <span class="badge-icon"><img src="assets/icon-cdr.png" alt="CorelDraw" style="width:24px;"></span>
+		    <span class="badge-icon"><img src="assets/icon-cc.png" alt="CapCut" style="width:24px;"></span>
+                    <span class="badge-icon" title="VS Code"><i class="fa-solid fa-code"></i></span>
+                </div>
+                <p class="footer-desc">Saya ahli dalam Photoshop, mahir CorelDraw, terbiasa CapCut, dan familiar VS Code — menghasilkan konten visual profesional.</p>
+            </div>
 
+            <div class="footer-links-grid">
+                <div class="footer-col">
+                    <h3>About</h3>
+                    <a href="#hero">Home</a>
+                    <a href="#portfolio">Portfolio</a>
+                    <a href="#services">Services</a>
+                    <a href="#prices">Prices</a>
+                    <a href="#order">Testimoni</a>
+                </div>
+                <div class="footer-col">
+                    <h3>Services</h3>
+                    <a href="#services">Logo Design</a>
+                    <a href="#services">Banner</a>
+                    <a href="#services">Poster</a>
+                    <a href="#services">Kemasan</a>
+                </div>
+                <div class="footer-col">
+                    <h3>Social</h3>
+                    <a href="https://instagram.com/Kancana.desain" target="_blank">Instagram</a>
+                    <a href="https://wa.me/6282331840485" target="_blank">WhatsApp</a>
+                    <a href="mailto:kancana.desain@gmail.com">Email Us</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom-bar">
+            © 2026 Kancana Desain. All Rights Reserved.
+        </div>
+    </footer>
+    
     <!-- Lightbox Modal (Zoom Gambar) -->
     <div class="lightbox-modal" id="lightboxModal">
         <button class="lightbox-close" id="lightboxClose" aria-label="Tutup">&times;</button>
